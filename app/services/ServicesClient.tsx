@@ -171,7 +171,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
   const faqs = [
     {
       q: "How long does a typical software project take?",
-      a: "Discovery and design prototypes generally take 3–5 weeks. Core development cycles scale based on feature complexity, with initial production betas shipping in 2 to 4 months. We provide detailed timeline estimates after scoping workshops.",
+      a: "Discovery and design prototypes generally take 3–5 weeks. Core development cycles scale based on feature complexity, with initial production betas shipping in 2 to 4 months. We provide detailed timeline estimates after technical discovery workshops.",
     },
     {
       q: "Do you work with startups as well as established enterprises?",
@@ -268,7 +268,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                 }}
               >
                 <Link href="/contact" className="btn-gold-pill" style={{ padding: "14px 32px" }}>
-                  Book Architecture Scoping <ArrowRight size={14} />
+                  Book a Consultation <ArrowRight size={14} />
                 </Link>
                 <a href="#services-overview" className="btn-gold-outline" style={{ padding: "14px 28px" }}>
                   Explore Capabilities
@@ -802,7 +802,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                     marginInline: "auto",
                   }}
                 >
-                  Book a technical architecture audit or scoping review. Our senior software engineers in Dubai will evaluate your systems and provide actionable architectural specifications.
+                  Book an architecture audit or consultation. Our senior software engineers in Dubai will evaluate your systems and provide actionable architectural specifications.
                 </p>
               </Reveal>
               <Reveal delay={120}>

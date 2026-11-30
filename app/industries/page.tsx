@@ -296,7 +296,7 @@ export default async function Industries() {
                 className="btn-gold-pill"
                 style={{ padding: "14px 34px", fontSize: 13 }}
               >
-                Schedule Technical Scoping <ArrowUpRight size={14} />
+                Book a Consultation <ArrowUpRight size={14} />
               </Link>
               <a
                 href="mailto:info@pkitconsultants.com"

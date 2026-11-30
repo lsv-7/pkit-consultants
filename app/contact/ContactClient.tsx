@@ -159,7 +159,7 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
             fontWeight: 600,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "#D5AC42",
+            color: "var(--gold)",
             display: "inline-block",
             marginBottom: 14,
           }}
@@ -168,9 +168,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
         </span>
         <h2
           className="font-serif"
-          style={{ fontSize: "clamp(24px, 3vw, 32px)", fontWeight: 700, color: "#F4F0E8", marginBottom: 24 }}
+          style={{ fontSize: "clamp(24px, 3vw, 32px)", fontWeight: 700, color: "var(--text)", marginBottom: 24 }}
         >
-          Request Architecture Scoping
+          Book a Consultation
         </h2>
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -187,9 +187,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
                   width: "100%",
                   padding: "13px 16px",
                   borderRadius: 8,
-                  background: "rgba(7, 19, 38, 0.7)",
-                  border: "1px solid rgba(213, 172, 66, 0.25)",
-                  color: "#F4F0E8",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
                   fontSize: 14,
                 }}
                 className="form-input focus:border-[#D5AC42] outline-none"
@@ -208,9 +208,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
                   width: "100%",
                   padding: "13px 16px",
                   borderRadius: 8,
-                  background: "rgba(7, 19, 38, 0.7)",
-                  border: "1px solid rgba(213, 172, 66, 0.25)",
-                  color: "#F4F0E8",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
                   fontSize: 14,
                 }}
                 className="form-input focus:border-[#D5AC42] outline-none"
@@ -232,9 +232,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
                   width: "100%",
                   padding: "13px 16px",
                   borderRadius: 8,
-                  background: "rgba(7, 19, 38, 0.7)",
-                  border: "1px solid rgba(213, 172, 66, 0.25)",
-                  color: "#F4F0E8",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
                   fontSize: 14,
                 }}
                 className="form-input focus:border-[#D5AC42] outline-none"
@@ -252,9 +252,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
                   width: "100%",
                   padding: "13px 16px",
                   borderRadius: 8,
-                  background: "rgba(7, 19, 38, 0.7)",
-                  border: "1px solid rgba(213, 172, 66, 0.25)",
-                  color: "#F4F0E8",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
                   fontSize: 14,
                 }}
                 className="form-input focus:border-[#D5AC42] outline-none"
@@ -275,9 +275,9 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
                 width: "100%",
                 padding: "13px 16px",
                 borderRadius: 8,
-                background: "rgba(7, 19, 38, 0.7)",
-                border: "1px solid rgba(213, 172, 66, 0.25)",
-                color: "#F4F0E8",
+                background: "var(--surface-2)",
+                border: "1px solid var(--border-gold)",
+                color: "var(--text)",
                 fontSize: 14,
                 resize: "vertical",
               }}
@@ -302,7 +302,7 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
               </>
             ) : (
               <>
-                <span>Book Architecture Scoping</span> <ArrowRight size={15} />
+                <span>Book a Consultation</span> <ArrowRight size={15} />
               </>
             )}
           </button>

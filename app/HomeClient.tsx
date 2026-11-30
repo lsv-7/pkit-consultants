@@ -1206,7 +1206,7 @@ export default function HomeClient({
                     className="btn-gold-outline"
                     style={{ padding: "12px 28px" }}
                   >
-                    <span>Book Scoping Session</span>
+                    <span>Book a Consultation</span>
                   </Link>
                 </div>
               </Reveal>
@@ -1552,7 +1552,7 @@ export default function HomeClient({
             }}
           >
             {[
-              { step: "01", name: "Architectural Discovery", detail: "Deep scoping of business goals, technical constraints, security posture, and deployment roadmap." },
+              { step: "01", name: "Architectural Discovery", detail: "Deep analysis of business goals, technical constraints, security posture, and deployment roadmap." },
               { step: "02", name: "System Design & Blueprint", detail: "Formal architectural schemas, data flow models, database entities, and API contracts." },
               { step: "03", name: "Rapid Prototyping", detail: "Interactive UI/UX prototypes and core functional proofs of concept validated before build." },
               { step: "04", name: "Sprint-Based Engineering", detail: "Agile 2-week development sprints with automated linting, type-checks, and staging reviews." },
@@ -1773,7 +1773,7 @@ export default function HomeClient({
                 className="btn-gold-pill"
                 style={{ padding: "14px 34px", fontSize: 13 }}
               >
-                <span>Book Architecture Scoping</span>
+                <span>Book a Consultation</span>
                 <ArrowRight size={14} />
               </Link>
               <a

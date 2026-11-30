@@ -240,7 +240,7 @@ export default async function About() {
                   className="btn-gold-pill"
                   style={{ padding: "13px 30px" }}
                 >
-                  <span>Book Scoping Consultation</span>
+                  <span>Book a Consultation</span>
                   <ArrowRight size={14} />
                 </Link>
               </Reveal>
