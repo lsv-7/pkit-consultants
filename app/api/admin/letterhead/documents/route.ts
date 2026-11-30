@@ -1,34 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/auth";
-import fs from "fs";
-import path from "path";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const DOCS_FILE = path.join(DATA_DIR, "letterhead-documents.json");
-
-function ensureStorage() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DOCS_FILE)) {
-    fs.writeFileSync(DOCS_FILE, JSON.stringify([], null, 2), "utf-8");
-  }
-}
-
-function readDocuments(): any[] {
-  ensureStorage();
-  try {
-    const raw = fs.readFileSync(DOCS_FILE, "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
-}
-
-function writeDocuments(docs: any[]) {
-  ensureStorage();
-  fs.writeFileSync(DOCS_FILE, JSON.stringify(docs, null, 2), "utf-8");
-}
+import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   const isAdmin = await verifyAdmin();
@@ -36,8 +8,51 @@ export async function GET() {
     return NextResponse.json({ success: false, error: "Unauthorized access" }, { status: 401 });
   }
 
-  const docs = readDocuments();
-  return NextResponse.json({ success: true, documents: docs });
+  try {
+    const docs = await prisma.letterheadDocument.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 100,
+    });
+
+    // Map to frontend expected shape
+    const formatted = docs.map((d) => ({
+      id: d.id,
+      title: d.title,
+      recipientName: d.recipientName,
+      recipientCompany: d.recipientCompany || "",
+      documentType: d.documentType,
+      refNo: d.refNo || "",
+      date: d.date,
+      format: d.format,
+      createdAt: d.createdAt.toISOString(),
+      createdBy: d.createdBy,
+      data: {
+        refNo: d.refNo || "",
+        date: d.date,
+        recipientName: d.recipientName,
+        recipientTitle: d.recipientTitle || "",
+        recipientCompany: d.recipientCompany || "",
+        recipientAddress: d.recipientAddress || "",
+        subject: d.subject || "",
+        salutation: d.salutation || "",
+        body: d.body,
+        closing: d.closing || "Sincerely,",
+        signatoryName: d.signatoryName || "M. Prasanna Kumar",
+        signatoryTitle: d.signatoryTitle || "Founder & Managing Director",
+        signatoryCompany: d.signatoryCompany || "PK IT Consultants",
+        includeSignature: d.includeSignature,
+        referenceNotes: d.referenceNotes || "",
+      },
+    }));
+
+    return NextResponse.json({ success: true, documents: formatted });
+  } catch (err: unknown) {
+    console.error("Failed to fetch documents from database:", err);
+    return NextResponse.json(
+      { success: false, error: err instanceof Error ? err.message : "Failed to load documents" },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(req: Request) {
@@ -48,28 +63,49 @@ export async function POST(req: Request) {
 
   try {
     const payload = await req.json();
-    const docs = readDocuments();
 
-    const newDoc = {
-      id: payload.id || `LH-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-      title: payload.title || payload.subject || "Official Correspondence",
-      recipientName: payload.recipientName || "General Recipient",
-      recipientCompany: payload.recipientCompany || "",
-      documentType: payload.documentType || "Official Business Letter",
-      refNo: payload.refNo || "",
-      date: payload.date || new Date().toISOString().split("T")[0],
-      format: payload.format || "PDF & DOCX",
-      createdAt: new Date().toISOString(),
-      createdBy: "Administrator",
-      data: payload,
-    };
+    const created = await prisma.letterheadDocument.create({
+      data: {
+        title: payload.title || payload.subject || "Official Correspondence",
+        documentType: payload.documentType || "Official Business Letter",
+        refNo: payload.refNo || null,
+        date: payload.date || new Date().toISOString().split("T")[0],
+        recipientName: payload.recipientName || "General Recipient",
+        recipientTitle: payload.recipientTitle || null,
+        recipientCompany: payload.recipientCompany || null,
+        recipientAddress: payload.recipientAddress || null,
+        subject: payload.subject || null,
+        salutation: payload.salutation || null,
+        body: payload.body || "",
+        closing: payload.closing || "Sincerely,",
+        signatoryName: payload.signatoryName || "M. Prasanna Kumar",
+        signatoryTitle: payload.signatoryTitle || "Founder & Managing Director",
+        signatoryCompany: payload.signatoryCompany || "PK IT Consultants",
+        referenceNotes: payload.referenceNotes || null,
+        includeSignature: payload.includeSignature !== false,
+        format: payload.format || "PDF & DOCX",
+        createdBy: "Administrator",
+      },
+    });
 
-    // Prepend new document
-    const updated = [newDoc, ...docs.filter((d) => d.id !== newDoc.id)].slice(0, 50);
-    writeDocuments(updated);
-
-    return NextResponse.json({ success: true, document: newDoc });
+    return NextResponse.json({
+      success: true,
+      document: {
+        id: created.id,
+        title: created.title,
+        recipientName: created.recipientName,
+        recipientCompany: created.recipientCompany || "",
+        documentType: created.documentType,
+        refNo: created.refNo || "",
+        date: created.date,
+        format: created.format,
+        createdAt: created.createdAt.toISOString(),
+        createdBy: created.createdBy,
+        data: payload,
+      },
+    });
   } catch (err: unknown) {
+    console.error("Failed to save document to database:", err);
     return NextResponse.json(
       { success: false, error: err instanceof Error ? err.message : "Failed to save document" },
       { status: 500 }
@@ -91,12 +127,13 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ success: false, error: "Document ID is required" }, { status: 400 });
     }
 
-    const docs = readDocuments();
-    const filtered = docs.filter((d) => d.id !== id);
-    writeDocuments(filtered);
+    await prisma.letterheadDocument.delete({
+      where: { id },
+    });
 
     return NextResponse.json({ success: true, message: "Document deleted successfully" });
   } catch (err: unknown) {
+    console.error("Failed to delete document from database:", err);
     return NextResponse.json(
       { success: false, error: err instanceof Error ? err.message : "Failed to delete document" },
       { status: 500 }

@@ -358,7 +358,7 @@ export default function LetterheadGeneratorPage() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Fetch document history on mount
+  // Fetch document history from database on mount
   useEffect(() => {
     fetchSavedDocs();
   }, []);
@@ -371,7 +371,7 @@ export default function LetterheadGeneratorPage() {
         setSavedDocs(json.documents);
       }
     } catch (e) {
-      console.error("Failed to load documents history", e);
+      console.error("Failed to load documents history from database", e);
     }
   }
 
@@ -531,7 +531,7 @@ export default function LetterheadGeneratorPage() {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
-      // Record to history automatically
+      // Record to history in database automatically
       saveCurrentDocument("Word (.DOCX)");
     } catch (err) {
       console.error("DOCX download error:", err);
@@ -547,7 +547,7 @@ export default function LetterheadGeneratorPage() {
     window.print();
   };
 
-  // Save Document to History
+  // Save Document to History in Database
   const saveCurrentDocument = async (format = "PDF / DOCX") => {
     try {
       const payload = {
@@ -570,7 +570,7 @@ export default function LetterheadGeneratorPage() {
         fetchSavedDocs();
       }
     } catch (e) {
-      console.error("Failed to save to history", e);
+      console.error("Failed to save to database history", e);
     }
   };
 
@@ -617,6 +617,42 @@ export default function LetterheadGeneratorPage() {
     );
   });
 
+  // Dynamic Multi-Page Pagination Engine
+  const paginateBody = (bodyText: string) => {
+    let rawParagraphs = bodyText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (rawParagraphs.length === 1 && bodyText.split("\n").length > 2) {
+      rawParagraphs = bodyText.split("\n").map((p) => p.trim()).filter(Boolean);
+    }
+    if (rawParagraphs.length === 0) return [[]];
+
+    // Page 1 budget: ~850 characters (leaves safe space for recipient block, subject line, salutation)
+    // Page 2+ budget: ~1400 characters (leaves space for signatory and footer artwork)
+    const pages: string[][] = [];
+    let currentPage: string[] = [];
+    let currentChars = 0;
+    let limit = 850;
+
+    for (const para of rawParagraphs) {
+      const pLen = para.length;
+      if (currentChars + pLen > limit && currentPage.length > 0) {
+        pages.push(currentPage);
+        currentPage = [para];
+        currentChars = pLen;
+        limit = 1400;
+      } else {
+        currentPage.push(para);
+        currentChars += pLen + 40;
+      }
+    }
+    if (currentPage.length > 0) {
+      pages.push(currentPage);
+    }
+    return pages.length > 0 ? pages : [[]];
+  };
+
+  const paginatedPages = paginateBody(formData.body);
+  const totalPages = paginatedPages.length;
+
   return (
     <>
       {/* Stylesheet link for letterhead */}
@@ -635,6 +671,11 @@ export default function LetterheadGeneratorPage() {
                 <span className="px-2.5 py-0.5 text-[11px] font-semibold bg-[var(--gold)]/10 text-[var(--gold)] border border-[var(--gold)]/20 rounded-full">
                   Dubai Official Spec
                 </span>
+                {totalPages > 1 && (
+                  <span className="px-2.5 py-0.5 text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full">
+                    {totalPages} Pages
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
                 Generate, edit, and export corporate correspondence on the official PK IT Consultants letterhead template.
@@ -661,7 +702,7 @@ export default function LetterheadGeneratorPage() {
               className="gap-1.5 h-9 bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 text-xs"
             >
               {savedSuccess ? <CheckCircle2 size={14} className="text-emerald-400" /> : <History size={14} />}
-              {savedSuccess ? "Saved!" : "Save Draft"}
+              {savedSuccess ? "Saved to DB!" : "Save Draft"}
             </Button>
 
             <Button
@@ -758,7 +799,7 @@ export default function LetterheadGeneratorPage() {
                 activeScreenTab === "preview" ? "bg-[var(--gold)] text-slate-950 font-semibold" : "text-slate-400"
               }`}
             >
-              Live Preview
+              Live Preview ({totalPages}p)
             </button>
           </div>
         </div>
@@ -1196,7 +1237,7 @@ export default function LetterheadGeneratorPage() {
             </div>
           )}
 
-          {/* DOCUMENT HISTORY TAB */}
+          {/* DOCUMENT HISTORY TAB (POSTGRESQL-BACKED) */}
           {creationMode === "history" && (
             <div className="bg-[#0F172A] border border-[#1E293B] p-6 rounded-2xl space-y-4">
               <div className="flex items-center justify-between">
@@ -1205,7 +1246,9 @@ export default function LetterheadGeneratorPage() {
                     <History size={18} className="text-[var(--gold)]" />
                     Document History
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Manage and re-open previously generated correspondence.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Saved in secure PostgreSQL database. Persists permanently across deployments.
+                  </p>
                 </div>
                 <Button
                   variant="secondary"
@@ -1232,7 +1275,7 @@ export default function LetterheadGeneratorPage() {
 
               {filteredDocs.length === 0 ? (
                 <div className="text-center py-8 text-slate-500 text-xs">
-                  No documents found. Generated documents will appear here.
+                  No documents found. Saved letters will appear here.
                 </div>
               ) : (
                 <div className="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
@@ -1276,7 +1319,7 @@ export default function LetterheadGeneratorPage() {
           )}
         </div>
 
-        {/* RIGHT PANEL: LIVE LETTERHEAD PREVIEW */}
+        {/* RIGHT PANEL: LIVE LETTERHEAD PREVIEW (MULTI-PAGE CAPABLE) */}
         <div
           className={`flex-1 flex flex-col items-center min-w-0 ${
             activeScreenTab === "edit" ? "hidden lg:flex" : "flex"
@@ -1286,7 +1329,12 @@ export default function LetterheadGeneratorPage() {
           <div className="no-print w-full flex items-center justify-between mb-3 px-2">
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <Eye size={14} className="text-[var(--gold)]" />
-              <span>Live A4 Letterhead Preview (True Scale)</span>
+              <span>
+                Live A4 Letterhead Preview (True Scale) •{" "}
+                <strong className="text-[var(--gold)] font-medium">
+                  {totalPages} {totalPages === 1 ? "Page" : "Pages"}
+                </strong>
+              </span>
             </div>
 
             <div className="flex items-center gap-1.5 bg-[#0F172A] border border-[#1E293B] p-1 rounded-lg">
@@ -1316,118 +1364,146 @@ export default function LetterheadGeneratorPage() {
 
           {/* Scale Wrapper for Preview */}
           <div
-            className="w-full flex justify-center overflow-x-auto pb-12"
+            className="w-full flex flex-col items-center overflow-x-auto pb-12"
             style={{ transform: `scale(${previewScale})`, transformOrigin: "top center" }}
           >
-            {/* The Actual A4 Sheet */}
-            <div className="letterhead-sheet select-text">
-              {/* Document Content Area */}
-              <main className="letterhead-main">
-                {/* Meta Row: Recipient & Reference */}
-                <div className="letterhead-meta-row">
-                  <div className="letterhead-recipient-box">
-                    <div className="letterhead-recipient-label">To / Attention</div>
-                    <div className="letterhead-recipient-name">{formData.recipientName || "Respected Recipient"}</div>
-                    {formData.recipientTitle && (
-                      <div className="letterhead-recipient-detail">{formData.recipientTitle}</div>
-                    )}
-                    {formData.recipientCompany && (
-                      <div className="letterhead-recipient-detail font-medium text-slate-900">
-                        {formData.recipientCompany}
+            {/* RENDER ALL PAGINATED SHEETS */}
+            {paginatedPages.map((pageParas, pageIdx) => {
+              const isFirstPage = pageIdx === 0;
+              const isLastPage = pageIdx === totalPages - 1;
+
+              return (
+                <div key={pageIdx} className="letterhead-sheet select-text">
+                  <main className="letterhead-main">
+                    {/* PAGE 1: RECIPIENT & SUBJECT */}
+                    {isFirstPage ? (
+                      <>
+                        {/* Meta Row: Recipient & Reference */}
+                        <div className="letterhead-meta-row">
+                          <div className="letterhead-recipient-box">
+                            <div className="letterhead-recipient-label">To / Attention</div>
+                            <div className="letterhead-recipient-name">
+                              {formData.recipientName || "Respected Recipient"}
+                            </div>
+                            {formData.recipientTitle && (
+                              <div className="letterhead-recipient-detail">{formData.recipientTitle}</div>
+                            )}
+                            {formData.recipientCompany && (
+                              <div className="letterhead-recipient-detail font-medium text-slate-900">
+                                {formData.recipientCompany}
+                              </div>
+                            )}
+                            {formData.recipientAddress && (
+                              <div className="letterhead-recipient-detail">{formData.recipientAddress}</div>
+                            )}
+                          </div>
+
+                          <div className="letterhead-doc-meta">
+                            <div className="letterhead-meta-item">
+                              <strong>Ref No:</strong>
+                              <span>{formData.refNo || "N/A"}</span>
+                            </div>
+                            <div className="letterhead-meta-item">
+                              <strong>Date:</strong>
+                              <span>{formatDisplayDate(formData.date)}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Subject Line */}
+                        {formData.subject && (
+                          <div className="letterhead-subject-box">
+                            <div className="letterhead-subject-text">{formData.subject}</div>
+                          </div>
+                        )}
+
+                        {/* Salutation */}
+                        {formData.salutation && (
+                          <p className="font-semibold text-slate-900 mb-3">{formData.salutation}</p>
+                        )}
+                      </>
+                    ) : (
+                      /* PAGES 2+: CONTINUATION HEADER */
+                      <div className="letterhead-continuation-header">
+                        <span className="letterhead-continuation-brand">PK IT CONSULTANTS</span>
+                        <span className="letterhead-continuation-meta">
+                          Ref: {formData.refNo || "N/A"} • Date: {formatDisplayDate(formData.date)} • Continued (Page{" "}
+                          {pageIdx + 1})
+                        </span>
                       </div>
                     )}
-                    {formData.recipientAddress && (
-                      <div className="letterhead-recipient-detail">{formData.recipientAddress}</div>
-                    )}
-                  </div>
 
-                  <div className="letterhead-doc-meta">
-                    <div className="letterhead-meta-item">
-                      <strong>Ref No:</strong>
-                      <span>{formData.refNo || "N/A"}</span>
+                    {/* BODY PARAGRAPHS FOR THIS PAGE */}
+                    <div className="letterhead-body">
+                      {pageParas.map((para, i) => {
+                        const trimmed = para.trim();
+                        if (!trimmed) return null;
+
+                        if (trimmed.startsWith("•") || trimmed.includes("\n•")) {
+                          const lines = trimmed.split("\n");
+                          return (
+                            <div key={i} className="mb-3.5">
+                              {lines.map((line, idx) => {
+                                if (line.trim().startsWith("•") || line.trim().startsWith("-")) {
+                                  return (
+                                    <li key={idx} className="ml-5 list-disc text-slate-800">
+                                      {line.replace(/^[•\-*]\s*/, "")}
+                                    </li>
+                                  );
+                                }
+                                return (
+                                  <p key={idx} className="mb-2">
+                                    {line}
+                                  </p>
+                                );
+                              })}
+                            </div>
+                          );
+                        }
+                        return <p key={i}>{trimmed}</p>;
+                      })}
                     </div>
-                    <div className="letterhead-meta-item">
-                      <strong>Date:</strong>
-                      <span>{formatDisplayDate(formData.date)}</span>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Subject Line */}
-                {formData.subject && (
-                  <div className="letterhead-subject-box">
-                    <div className="letterhead-subject-text">{formData.subject}</div>
-                  </div>
-                )}
-
-                {/* Salutation & Body Paragraphs */}
-                <div className="letterhead-body">
-                  {formData.salutation && (
-                    <p className="font-semibold text-slate-900 mb-3">{formData.salutation}</p>
-                  )}
-
-                  {formData.body.split("\n\n").map((para, i) => {
-                    const trimmed = para.trim();
-                    if (!trimmed) return null;
-
-                    if (trimmed.startsWith("•") || trimmed.includes("\n•")) {
-                      const lines = trimmed.split("\n");
-                      return (
-                        <div key={i} className="mb-3.5">
-                          {lines.map((line, idx) => {
-                            if (line.trim().startsWith("•") || line.trim().startsWith("-")) {
-                              return (
-                                <li key={idx} className="ml-5 list-disc text-slate-800">
-                                  {line.replace(/^[•\-*]\s*/, "")}
-                                </li>
-                              );
-                            }
-                            return (
-                              <p key={idx} className="mb-2">
-                                {line}
-                              </p>
-                            );
-                          })}
-                        </div>
-                      );
-                    }
-                    return <p key={i}>{trimmed}</p>;
-                  })}
-                </div>
-
-                {/* Reference Notes / Enclosures */}
-                {formData.referenceNotes && (
-                  <div className="letterhead-notes-box">
-                    <div className="letterhead-notes-label">Reference Notes / Enclosures</div>
-                    <div>{formData.referenceNotes}</div>
-                  </div>
-                )}
-
-                {/* Closing & Authorized Signatory Block */}
-                <div className="letterhead-closing-area">
-                  <div className="letterhead-signatory">
-                    <div className="letterhead-closing-text">{formData.closing || "Sincerely,"}</div>
-
-                    {formData.includeSignature && (
+                    {/* LAST PAGE: REFERENCE NOTES & CLOSING SIGNATORY */}
+                    {isLastPage && (
                       <>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/signature.png"
-                          alt="Authorized Signatory"
-                          className="letterhead-signature-img"
-                        />
+                        {formData.referenceNotes && (
+                          <div className="letterhead-notes-box">
+                            <div className="letterhead-notes-label">Reference Notes / Enclosures</div>
+                            <div>{formData.referenceNotes}</div>
+                          </div>
+                        )}
+
+                        <div className="letterhead-closing-area">
+                          <div className="letterhead-signatory">
+                            <div className="letterhead-closing-text">{formData.closing || "Sincerely,"}</div>
+
+                            {formData.includeSignature && (
+                              <>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src="/signature.png"
+                                  alt="Authorized Signatory"
+                                  className="letterhead-signature-img"
+                                />
+                              </>
+                            )}
+                            <div className="letterhead-signatory-name">{formData.signatoryName}</div>
+                            <div className="letterhead-signatory-title">{formData.signatoryTitle}</div>
+                            <div className="letterhead-signatory-org">{formData.signatoryCompany}</div>
+                          </div>
+                        </div>
                       </>
                     )}
-                    <div className="letterhead-signatory-name">{formData.signatoryName}</div>
-                    <div className="letterhead-signatory-title">{formData.signatoryTitle}</div>
-                    <div className="letterhead-signatory-org">{formData.signatoryCompany}</div>
+                  </main>
+
+                  {/* Page Numbering in Bottom Right */}
+                  <div className="letterhead-page-num">
+                    Page {pageIdx + 1} of {totalPages}
                   </div>
                 </div>
-              </main>
-
-              {/* Page Numbering in Bottom Right */}
-              <div className="letterhead-page-num">Page 1 of 1</div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -14,7 +14,10 @@ import {
   TableCell,
   WidthType,
   BorderStyle,
+  ImageRun,
 } from "docx";
+import fs from "fs";
+import path from "path";
 
 export async function POST(req: Request) {
   const isAdmin = await verifyAdmin();
@@ -43,9 +46,17 @@ export async function POST(req: Request) {
       referenceNotes = "",
     } = data;
 
-    // Body paragraphs handling (handles line breaks and bullet items)
-    const bodyParagraphs: Paragraph[] = [];
+    // Load official branding image buffers
+    const headerImgPath = path.join(process.cwd(), "public", "letterhead-header.png");
+    const footerImgPath = path.join(process.cwd(), "public", "letterhead-footer.png");
+    const sigImgPath = path.join(process.cwd(), "public", "signature.png");
 
+    const headerBuf = fs.existsSync(headerImgPath) ? fs.readFileSync(headerImgPath) : null;
+    const footerBuf = fs.existsSync(footerImgPath) ? fs.readFileSync(footerImgPath) : null;
+    const sigBuf = includeSignature && fs.existsSync(sigImgPath) ? fs.readFileSync(sigImgPath) : null;
+
+    // Body paragraphs handling
+    const bodyParagraphs: Paragraph[] = [];
     const rawParagraphs = body.split("\n\n").map((p: string) => p.trim()).filter(Boolean);
 
     for (const para of rawParagraphs) {
@@ -104,7 +115,7 @@ export async function POST(req: Request) {
     if (referenceNotes) {
       bodyParagraphs.push(
         new Paragraph({
-          spacing: { before: 240, after: 120 },
+          spacing: { before: 240, after: 80 },
           children: [
             new TextRun({
               text: "Reference Notes / Enclosures:",
@@ -150,159 +161,72 @@ export async function POST(req: Request) {
         {
           properties: {
             page: {
-              size: { width: 11906, height: 16838 }, // A4 standard
-              margin: { top: 1800, right: 1440, bottom: 1800, left: 1440 },
+              size: { width: 11906, height: 16838 }, // Standard A4 in twips
+              margin: {
+                top: 2400, // Safe top margin for official header graphic
+                right: 1440,
+                bottom: 2200, // Safe bottom margin for official footer graphic
+                left: 1440,
+              },
             },
           },
           headers: {
             default: new Header({
-              children: [
-                new Table({
-                  width: { size: 100, type: WidthType.PERCENTAGE },
-                  borders: tableBorders,
-                  rows: [
-                    new TableRow({
+              children: headerBuf
+                ? [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
                       children: [
-                        new TableCell({
-                          width: { size: 65, type: WidthType.PERCENTAGE },
-                          children: [
-                            new Paragraph({
-                              children: [
-                                new TextRun({
-                                  text: "{PK} ",
-                                  bold: true,
-                                  color: "C89B3C",
-                                  size: 26,
-                                  font: "Arial",
-                                }),
-                                new TextRun({
-                                  text: "PK IT ",
-                                  bold: true,
-                                  color: "0A2540",
-                                  size: 24,
-                                  font: "Arial",
-                                }),
-                                new TextRun({
-                                  text: "CONSULTANTS",
-                                  bold: true,
-                                  color: "C89B3C",
-                                  size: 24,
-                                  font: "Arial",
-                                }),
-                              ],
-                            }),
-                            new Paragraph({
-                              spacing: { before: 40 },
-                              children: [
-                                new TextRun({
-                                  text: "CONNECTING BUSINESS WITH TECHNOLOGY",
-                                  color: "475569",
-                                  size: 14,
-                                  font: "Arial",
-                                }),
-                              ],
-                            }),
-                          ],
+                        new ImageRun({
+                          data: headerBuf,
+                          transformation: { width: 595, height: 116 },
+                          type: "png",
                         }),
-                        new TableCell({
-                          width: { size: 35, type: WidthType.PERCENTAGE },
-                          children: [
-                            new Paragraph({
-                              alignment: AlignmentType.RIGHT,
-                              children: [
-                                new TextRun({
-                                  text: "www.pkitconsultants.com",
-                                  color: "0A2540",
-                                  bold: true,
-                                  size: 17,
-                                  font: "Arial",
-                                }),
-                              ],
-                            }),
-                            new Paragraph({
-                              alignment: AlignmentType.RIGHT,
-                              spacing: { before: 40 },
-                              children: [
-                                new TextRun({
-                                  text: "Dubai, United Arab Emirates",
-                                  color: "C89B3C",
-                                  size: 15,
-                                  font: "Arial",
-                                }),
-                              ],
-                            }),
-                          ],
+                      ],
+                    }),
+                  ]
+                : [
+                    new Paragraph({
+                      alignment: AlignmentType.RIGHT,
+                      children: [
+                        new TextRun({
+                          text: "PK IT CONSULTANTS • DUBAI, UAE",
+                          bold: true,
+                          color: "0A2540",
+                          size: 18,
                         }),
                       ],
                     }),
                   ],
-                }),
-                new Paragraph({
-                  spacing: { before: 100, after: 200 },
-                  children: [
-                    new TextRun({
-                      text: "―".repeat(60),
-                      color: "C89B3C",
-                      size: 12,
-                    }),
-                  ],
-                }),
-              ],
             }),
           },
           footers: {
             default: new Footer({
-              children: [
-                new Paragraph({
-                  spacing: { before: 100, after: 100 },
-                  children: [
-                    new TextRun({
-                      text: "―".repeat(60),
-                      color: "E2E8F0",
-                      size: 12,
-                    }),
-                  ],
-                }),
-                new Table({
-                  width: { size: 100, type: WidthType.PERCENTAGE },
-                  borders: tableBorders,
-                  rows: [
-                    new TableRow({
+              children: footerBuf
+                ? [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
                       children: [
-                        new TableCell({
-                          width: { size: 75, type: WidthType.PERCENTAGE },
-                          children: [
-                            new Paragraph({
-                              children: [
-                                new TextRun({
-                                  text: "+971 50 116 4565   |   info@pkitconsultants.com   |   Dubai, UAE",
-                                  color: "475569",
-                                  size: 16,
-                                  font: "Arial",
-                                }),
-                              ],
-                            }),
-                          ],
+                        new ImageRun({
+                          data: footerBuf,
+                          transformation: { width: 595, height: 94 },
+                          type: "png",
                         }),
-                        new TableCell({
-                          width: { size: 25, type: WidthType.PERCENTAGE },
-                          children: [
-                            new Paragraph({
-                              alignment: AlignmentType.RIGHT,
-                              children: [
-                                new TextRun({ text: "Page ", size: 16, font: "Arial" }),
-                                new TextRun({ children: [PageNumber.CURRENT], size: 16, font: "Arial" }),
-                                new TextRun({ text: " of ", size: 16, font: "Arial" }),
-                                new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16, font: "Arial" }),
-                              ],
-                            }),
-                          ],
+                      ],
+                    }),
+                  ]
+                : [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
+                      children: [
+                        new TextRun({
+                          text: "+971 50 116 4565  |  info@pkitconsultants.com  |  Dubai, UAE",
+                          color: "475569",
+                          size: 16,
                         }),
                       ],
                     }),
                   ],
-                }),
-              ],
             }),
           },
           children: [
@@ -347,13 +271,13 @@ export async function POST(req: Request) {
             new Paragraph({
               spacing: { after: 40 },
               children: [
-                new TextRun({ text: "To:", bold: true, color: "0A2540", size: 21, font: "Arial" }),
+                new TextRun({ text: "TO / ATTENTION", bold: true, color: "C89B3C", size: 18, font: "Arial" }),
               ],
             }),
             new Paragraph({
               spacing: { after: 20 },
               children: [
-                new TextRun({ text: recipientName || "Respected Recipient", bold: true, size: 21, font: "Arial" }),
+                new TextRun({ text: recipientName || "Respected Recipient", bold: true, size: 22, font: "Arial", color: "0A2540" }),
               ],
             }),
             ...(recipientTitle
@@ -423,7 +347,7 @@ export async function POST(req: Request) {
 
             // Closing & Signatory
             new Paragraph({
-              spacing: { after: 160 },
+              spacing: { after: 120 },
               children: [
                 new TextRun({
                   text: closing,
@@ -433,8 +357,24 @@ export async function POST(req: Request) {
               ],
             }),
 
+            // Digital Signature Graphic
+            ...(sigBuf
+              ? [
+                  new Paragraph({
+                    spacing: { after: 80 },
+                    children: [
+                      new ImageRun({
+                        data: sigBuf,
+                        transformation: { width: 140, height: 48 },
+                        type: "png",
+                      }),
+                    ],
+                  }),
+                ]
+              : []),
+
             new Paragraph({
-              spacing: { after: 40 },
+              spacing: { after: 30 },
               children: [
                 new TextRun({
                   text: signatoryName,
@@ -452,7 +392,8 @@ export async function POST(req: Request) {
                   text: signatoryTitle,
                   size: 20,
                   font: "Arial",
-                  color: "475569",
+                  color: "C89B3C",
+                  bold: true,
                 }),
               ],
             }),

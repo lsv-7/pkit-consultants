@@ -25,6 +25,7 @@
   .letterhead-sheet {
     width: 210mm;
     min-height: 297mm;
+    height: 297mm;
     background-color: #ffffff;
     background-image: url('/letterhead-template.png');
     background-size: 100% 100%;
@@ -39,6 +40,7 @@
     justify-content: space-between;
     padding: 195px 75px 145px 75px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin-bottom: 32px;
   }
 }
 
@@ -68,9 +70,10 @@
 
   .letterhead-sheet {
     width: 210mm !important;
-    min-height: 297mm !important;
     height: 297mm !important;
-    margin: 0 auto !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     background-color: #ffffff !important;
@@ -81,6 +84,12 @@
     padding: 46mm 18mm 34mm 18mm !important;
     page-break-after: always !important;
     page-break-inside: avoid !important;
+    break-after: page !important;
+  }
+
+  .letterhead-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
 }
 
@@ -91,6 +100,29 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+/* Continuation Header Strip (Pages 2+) */
+.letterhead-continuation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #CBD5E1;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.letterhead-continuation-brand {
+  font-weight: 700;
+  color: #0A2540;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.letterhead-continuation-meta {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Meta Grid (Reference, Date, Recipient) */
@@ -154,7 +186,7 @@
 
 /* Subject Line */
 .letterhead-subject-box {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   padding: 8px 14px;
   background: rgba(10, 37, 64, 0.04);
   border-left: 3px solid var(--lh-gold);
@@ -227,7 +259,7 @@
 
 /* Closing & Signatory Block */
 .letterhead-closing-area {
-  margin-top: 26px;
+  margin-top: 24px;
   page-break-inside: avoid;
 }
 

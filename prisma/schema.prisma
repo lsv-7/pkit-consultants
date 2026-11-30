@@ -320,3 +320,32 @@ model SentEmail {
   @@index([projectId])
   @@index([clientUserId])
 }
+
+model LetterheadDocument {
+  id               String   @id @default(cuid())
+  title            String
+  documentType     String
+  refNo            String?
+  date             String
+  recipientName    String
+  recipientTitle   String?
+  recipientCompany String?
+  recipientAddress String?
+  subject          String?
+  salutation       String?
+  body             String   @db.Text
+  closing          String?
+  signatoryName    String?
+  signatoryTitle   String?
+  signatoryCompany String?
+  referenceNotes   String?  @db.Text
+  includeSignature Boolean  @default(true)
+  format           String   @default("PDF & DOCX")
+  createdBy        String   @default("Administrator")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([recipientName])
+  @@index([refNo])
+  @@index([createdAt])
+}
