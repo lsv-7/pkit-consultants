@@ -122,18 +122,19 @@ export default function Navbar({ settings }: NavbarProps) {
             <div
               style={{
                 position: "relative",
-                width: scrolled ? 32 : 36,
-                height: scrolled ? 32 : 36,
-                borderRadius: 7,
+                width: scrolled ? 34 : 38,
+                height: scrolled ? 34 : 38,
+                borderRadius: 8,
                 overflow: "hidden",
                 border: "1px solid var(--border-gold)",
-                background: "#FFFFFF",
+                background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 flexShrink: 0,
-                boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.2)",
+                boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.35)",
                 transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+                padding: 3,
               }}
             >
               <Image
@@ -143,9 +144,8 @@ export default function Navbar({ settings }: NavbarProps) {
                 height={48}
                 priority
                 style={{
-                  width: "140%",
-                  height: "140%",
-                  maxWidth: "none",
+                  width: "100%",
+                  height: "100%",
                   objectFit: "contain",
                 }}
               />
@@ -325,17 +325,18 @@ export default function Navbar({ settings }: NavbarProps) {
               <div
                 style={{
                   position: "relative",
-                  width: 34,
-                  height: 34,
-                  borderRadius: 6,
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
                   overflow: "hidden",
                   border: "1px solid var(--border-gold)",
-                  background: "#FFFFFF",
+                  background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 2px 6px rgba(0, 0, 0, 0.2)",
+                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.3)",
+                  padding: 3,
                 }}
               >
                 <Image
@@ -345,9 +346,8 @@ export default function Navbar({ settings }: NavbarProps) {
                   height={46}
                   priority
                   style={{
-                    width: "140%",
-                    height: "140%",
-                    maxWidth: "none",
+                    width: "100%",
+                    height: "100%",
                     objectFit: "contain",
                   }}
                 />

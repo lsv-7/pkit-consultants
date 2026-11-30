@@ -55,14 +55,14 @@ export default function PortalLoginPage() {
         
         {/* Branding header */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-xl border border-[var(--border-gold)] bg-white overflow-hidden flex items-center justify-center shadow-lg shadow-black/20 mx-auto mb-4">
+          <div className="w-14 h-14 rounded-xl border border-[var(--border-gold)] bg-gradient-to-br from-[#071326] to-[#0d213f] p-2 overflow-hidden flex items-center justify-center shadow-lg shadow-black/30 mx-auto mb-4">
             <Image
               src="/logo.png"
               alt="PK IT Consultants logo"
-              width={72}
-              height={72}
+              width={64}
+              height={64}
               priority
-              className="w-[140%] h-[140%] max-w-none object-contain"
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="font-sans text-[10px] text-[var(--gold)] font-semibold tracking-[0.24em] uppercase block mb-1">

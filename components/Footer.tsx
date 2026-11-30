@@ -87,17 +87,18 @@ export default function Footer({ settings }: FooterProps) {
               <div
                 style={{
                   position: "relative",
-                  width: 38,
-                  height: 38,
+                  width: 40,
+                  height: 40,
                   borderRadius: 8,
                   overflow: "hidden",
                   border: "1px solid var(--border-gold)",
-                  background: "#FFFFFF",
+                  background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.3)",
+                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.35)",
+                  padding: 3,
                 }}
               >
                 <Image
@@ -106,9 +107,8 @@ export default function Footer({ settings }: FooterProps) {
                   width={54}
                   height={54}
                   style={{
-                    width: "140%",
-                    height: "140%",
-                    maxWidth: "none",
+                    width: "100%",
+                    height: "100%",
                     objectFit: "contain",
                   }}
                 />
