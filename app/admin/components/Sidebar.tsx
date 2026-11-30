@@ -59,7 +59,7 @@ export default function Sidebar({
       icon: Mail,
     },
     {
-      name: "Letterhead",
+      name: "Letterhead Generator",
       href: "/admin/letterhead",
       icon: FileSignature,
     },
