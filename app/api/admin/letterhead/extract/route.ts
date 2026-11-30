@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/auth";
-import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 
 export async function POST(req: Request) {
   const isAdmin = await verifyAdmin();
@@ -37,10 +35,12 @@ export async function POST(req: Request) {
     let isScannedPdf = false;
 
     if (filename.endsWith(".docx")) {
+      const mammoth = await import("mammoth");
       const result = await mammoth.extractRawText({ buffer });
       extractedText = result.value || "";
     } else if (filename.endsWith(".pdf")) {
       try {
+        const { PDFParse } = await import("pdf-parse");
         const parser = new PDFParse(new Uint8Array(buffer));
         const parsed = await parser.getText();
         extractedText = parsed.text || "";
@@ -96,73 +96,62 @@ export async function POST(req: Request) {
     let recipientAddress = "";
     let subject = "";
     let salutation = "";
-    let closing = "Sincerely,";
-    let signatoryName = "M. Prasanna Kumar";
-    let signatoryTitle = "Founder & Managing Director";
-    const bodyLines: string[] = [];
+    let closing = "";
+    let signatoryName = "";
+    let signatoryTitle = "";
 
-    let inBody = false;
+    const bodyLines: string[] = [];
+    let insideBody = false;
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
 
-      // Ref No
-      const refMatch = line.match(/^(?:ref(?:erence)?(?:\s*no\.?)?)\s*[:\-]\s*(.*)$/i);
-      if (refMatch && !refNo) {
-        refNo = refMatch[1].trim();
+      // Match Reference Number (e.g. Ref:, Ref No:, Ref:)
+      if (!refNo && /^ref(\.|\s*no\.?|\s*:)/i.test(line)) {
+        refNo = line.replace(/^ref(\.|\s*no\.?|\s*:)\s*/i, "").trim();
         continue;
       }
 
-      // Date
-      const dateMatch = line.match(/^(?:date)\s*[:\-]\s*(.*)$/i);
-      if (dateMatch && !date) {
-        date = dateMatch[1].trim();
+      // Match Date
+      if (!date && /^(date\s*:|[0-9]{1,2}[\/\-\.][0-9]{1,2}[\/\-\.][0-9]{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+[0-9]{1,2},?\s+[0-9]{4})/i.test(line)) {
+        date = line.replace(/^date\s*:\s*/i, "").trim();
         continue;
       }
 
-      // Subject
-      const subjMatch = line.match(/^(?:subject|re|sub)\s*[:\-]\s*(.*)$/i);
-      if (subjMatch && !subject) {
-        subject = subjMatch[1].trim();
+      // Match Subject Line
+      if (!subject && /^(subject|sub|re)\s*:\s*/i.test(line)) {
+        subject = line.replace(/^(subject|sub|re)\s*:\s*/i, "").trim();
         continue;
       }
 
-      // Salutation (Dear ...)
-      if (/^(?:dear|to whom|esteemed|respected|distinguished)\b/i.test(line) && !salutation) {
-        salutation = line;
-        inBody = true;
+      // Match Salutation (e.g. Dear Mr. Smith, Respected Sir, Attention:)
+      if (!salutation && /^(dear\s+|to\s+whom|respected\s+|attention\s*:)/i.test(line)) {
+        salutation = line.trim();
+        insideBody = true;
         continue;
       }
 
-      // Closing (Sincerely, Regards, etc.)
-      const closingMatch = line.match(/^(?:sincerely|warm regards|best regards|respectfully|yours faithfully|with kind regards),?$/i);
-      if (closingMatch && inBody) {
-        closing = line.endsWith(",") ? line : `${line},`;
-        if (i + 1 < lines.length) {
-          signatoryName = lines[i + 1];
-        }
-        if (i + 2 < lines.length) {
-          signatoryTitle = lines[i + 2];
-        }
-        break;
+      // Match Closing (e.g. Sincerely, Regards, Best regards, Yours truly)
+      if (insideBody && /^(sincerely|regards|best\s+regards|yours\s+sincerely|yours\s+faithfully|yours\s+truly|warm\s+regards),?$/i.test(line)) {
+        closing = line.trim();
+        // Subsequent lines after closing are typically signatory name & title
+        if (i + 1 < lines.length) signatoryName = lines[i + 1].trim();
+        if (i + 2 < lines.length) signatoryTitle = lines[i + 2].trim();
+        break; // Stop collecting body
       }
 
-      // Recipient (To: ...)
-      const toMatch = line.match(/^to\s*[:\-]\s*(.*)$/i);
-      if (toMatch && !recipientName && !inBody) {
-        recipientName = toMatch[1].trim();
-        continue;
-      }
-
-      // Body lines
-      if (inBody) {
+      if (insideBody) {
         bodyLines.push(line);
       } else {
-        // Pre-body lines that didn't match metadata
-        if (!recipientName && i < 4) {
+        // Before salutation, lines are likely recipient block
+        if (!recipientName && !/^(pk\s+it|connecting)/i.test(line)) {
           recipientName = line;
+        } else if (!recipientCompany) {
+          recipientCompany = line;
+        } else if (!recipientAddress) {
+          recipientAddress = line;
         } else {
-          bodyLines.push(line);
+          recipientAddress += ", " + line;
         }
       }
     }
