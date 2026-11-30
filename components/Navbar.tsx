@@ -4,17 +4,25 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ArrowRight, Sun, Moon } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  Sun,
+  Moon,
+  User,
+  Phone,
+  Mail,
+} from "lucide-react";
 import { getCompanyInfo } from "@/lib/content";
 import { useTheme } from "@/components/ThemeProvider";
-import { COMPANY } from "@/lib/company";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/industries", label: "Industries" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "HOME" },
+  { href: "/about", label: "ABOUT" },
+  { href: "/services", label: "SERVICES" },
+  { href: "/industries", label: "INDUSTRIES" },
+  { href: "/contact", label: "CONTACT" },
 ];
 
 interface NavbarProps {
@@ -35,12 +43,11 @@ export default function Navbar({ settings }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  
+
   const companyInfo = settings || getCompanyInfo();
 
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -51,426 +58,472 @@ export default function Navbar({ settings }: NavbarProps) {
     setMenuOpen(false);
   }, [pathname]);
 
+  // Prevent background scroll when mobile drawer is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [menuOpen]);
+
   if (pathname.startsWith("/admin")) return null;
 
   return (
     <>
-      <nav
-        aria-label="Main navigation"
+      <header
+        aria-label="Main navigation header"
         style={{
           position: "sticky",
           top: 0,
           zIndex: 50,
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
           background: scrolled
             ? "var(--nav-bg-scroll)"
             : "var(--nav-bg-idle)",
-          borderBottom: `1px solid ${scrolled ? "var(--nav-border-scroll)" : "transparent"}`,
-          transition: "background-color 0.3s ease, border-color 0.3s ease",
+          borderBottom: "1px solid var(--border-gold)",
+          transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
+          boxShadow: scrolled
+            ? "var(--shadow-premium)"
+            : "none",
         }}
       >
         <div
-          className="max-wrap"
           style={{
+            maxWidth: 1380,
+            width: "100%",
+            margin: "0 auto",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 24px",
-            height: 80,
+            padding: "0 clamp(16px, 2.8vw, 36px)",
+            height: scrolled ? 64 : 76,
+            transition: "height 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
-          {/* Logo */}
+          {/* ─── LEFT: Finalized PK IT Consultants Logo + Wordmark (Clean Horizontal Lockup) ─── */}
           <Link
             href="/"
             aria-label={`${companyInfo.name} — Home`}
-            style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}
-            className="navbar-brand"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "clamp(8px, 1.2vw, 12px)",
+              textDecoration: "none",
+              flexShrink: 0,
+            }}
+            className="group"
           >
-            <Image
-              src="/logo.png"
-              alt={`${companyInfo.name} logo`}
-              width={46}
-              height={46}
-              priority
+            {/* Original Finalized Logo Asset with Tailored Architectural Bezel */}
+            <div
               style={{
+                position: "relative",
+                width: scrolled ? 34 : 38,
+                height: scrolled ? 34 : 38,
                 borderRadius: 8,
-                border: "1px solid var(--border-soft)",
-                background: "var(--surface-2)",
-                padding: 1,
-              }}
-            />
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", lineHeight: 1.1 }}>
-              <span
-                className="brand-name font-display"
-                style={{
-                  fontWeight: 800,
-                  color: "var(--text)",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                <span className="brand-name-full">{companyInfo.name || COMPANY.name}</span>
-                <span className="brand-name-abbr">{COMPANY.name.split(" ")[0]}</span>
-              </span>
-              <span
-                className="brand-tagline"
-                style={{
-                  color: "var(--muted)",
-                  fontWeight: 400,
-                  letterSpacing: "-0.01em",
-                  marginTop: 2,
-                }}
-              >
-                {companyInfo.tagline || COMPANY.tagline}
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop links */}
-          <div
-            style={{ display: "flex", alignItems: "center", gap: 28 }}
-            className="nav-desktop"
-          >
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`nav-link-custom ${pathname === link.href ? "active" : ""}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop CTA group */}
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }} className="nav-desktop">
-            <button
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              style={{
-                background: "none",
-                border: "1px solid var(--border-soft)",
-                borderRadius: 8,
-                padding: 8,
-                color: "var(--text)",
-                cursor: "pointer",
+                overflow: "hidden",
+                border: "1px solid var(--border-gold)",
+                background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: 36,
-                height: 36,
-                transition: "all 0.25s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "var(--blue)";
-                e.currentTarget.style.background = "var(--surface-2)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "var(--border-soft)";
-                e.currentTarget.style.background = "none";
+                flexShrink: 0,
+                boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.35)",
+                transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+                padding: 3,
               }}
             >
-              <div style={{ position: "relative", width: 18, height: 18, overflow: "hidden" }}>
-                <div
+              <Image
+                src="/logo.png"
+                alt={`${companyInfo.name} logo`}
+                width={48}
+                height={48}
+                priority
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                }}
+              />
+            </div>
+
+            <span
+              style={{
+                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontSize: "clamp(15px, 1.6vw, 20.5px)",
+                fontWeight: 700,
+                letterSpacing: "0.05em",
+                color: "var(--text)",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                transition: "font-size 0.3s ease, color 0.2s ease",
+              }}
+            >
+              PK IT CONSULTANTS
+            </span>
+          </Link>
+
+          {/* ─── CENTRE: Navigation Links ─── */}
+          <nav
+            style={{
+              display: "none",
+              alignItems: "center",
+              gap: "clamp(18px, 2vw, 28px)",
+            }}
+            className="nav-desktop"
+          >
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    transform: theme === "dark" ? "rotate(0deg) scale(1)" : "rotate(90deg) scale(0)",
-                    opacity: theme === "dark" ? 1 : 0,
-                    transition: "transform 0.3s ease, opacity 0.2s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    position: "relative",
+                    fontSize: 12,
+                    fontFamily: "'Inter', sans-serif",
+                    fontWeight: 500,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: active ? "var(--gold)" : "var(--muted)",
+                    textDecoration: "none",
+                    padding: "8px 0",
                   }}
+                  className={`nav-link-hover ${active ? "active" : ""}`}
                 >
-                  <Sun size={18} />
-                </div>
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    transform: theme === "light" ? "rotate(0deg) scale(1)" : "rotate(-90deg) scale(0)",
-                    opacity: theme === "light" ? 1 : 0,
-                    transition: "transform 0.3s ease, opacity 0.2s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Moon size={18} />
-                </div>
-              </div>
-            </button>
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* ─── RIGHT: Compact Client Login + Theme Toggle + Book Consultation Pill ─── */}
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {/* Redesigned Compact Client Login Button */}
             <Link
               href="/portal/login"
               style={{
-                fontSize: 13.5,
+                display: "none",
+                alignItems: "center",
+                gap: 6,
+                fontSize: 11.5,
+                fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
-                color: "var(--muted)",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "var(--text)",
                 textDecoration: "none",
-                transition: "color 0.2s ease",
+                border: "1px solid var(--border-gold)",
+                padding: "6px 12px",
+                borderRadius: 6,
+                background: "var(--surface-2)",
+                transition: "all 0.2s ease",
+                whiteSpace: "nowrap",
               }}
-              className="client-login-link"
+              className="portal-link-desktop hover:border-[var(--gold)]"
             >
-              Client Login
+              <User size={12} style={{ color: "var(--gold)" }} />
+              <span>CLIENT LOGIN</span>
             </Link>
-            <Link
-              href="/contact"
-              className="btn-primary"
-              style={{ fontSize: 13, padding: "8px 16px", borderRadius: 6, fontWeight: 600 }}
-            >
-              Book Consultation <ArrowRight size={14} />
-            </Link>
-          </div>
 
-          {/* Mobile controls group (Theme Toggle + Hamburger) */}
-          <div style={{ display: "none", alignItems: "center", gap: 12 }} className="nav-mobile-actions">
+            {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               style={{
-                background: "none",
-                border: "1px solid var(--border-soft)",
-                borderRadius: 8,
-                padding: 6,
-                color: "var(--text)",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
                 width: 32,
                 height: 32,
-                transition: "all 0.25s ease",
+                borderRadius: "50%",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                transition: "all 0.2s ease",
               }}
+              className="hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
             >
-              <div style={{ position: "relative", width: 16, height: 16, overflow: "hidden" }}>
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    transform: theme === "dark" ? "rotate(0deg) scale(1)" : "rotate(90deg) scale(0)",
-                    opacity: theme === "dark" ? 1 : 0,
-                    transition: "transform 0.3s ease, opacity 0.2s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Sun size={16} />
-                </div>
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    transform: theme === "light" ? "rotate(0deg) scale(1)" : "rotate(-90deg) scale(0)",
-                    opacity: theme === "light" ? 1 : 0,
-                    transition: "transform 0.3s ease, opacity 0.2s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Moon size={16} />
-                </div>
-              </div>
+              {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             </button>
 
-            <button
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            {/* Gold Pill CTA Button */}
+            <Link
+              href="/contact"
+              className="btn-gold-pill group"
               style={{
-                background: "none",
-                border: "none",
-                color: "var(--text)",
-                cursor: "pointer",
-                padding: 4,
+                display: "none",
+                padding: "8px 20px",
+                fontSize: 12,
+                letterSpacing: "0.06em",
+              }}
+            >
+              <span>Book Consultation</span>
+              <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 8,
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                cursor: "pointer",
               }}
-              className="hamburger-btn"
+              className="mobile-toggle"
             >
-              {menuOpen ? <X size={22} className="rotate-icon" /> : <Menu size={22} className="rotate-icon" />}
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div className="nav-mobile-menu">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
+      {/* ─── LUXURY MOBILE ARCHITECTURAL DRAWER ─────────────────────── */}
+      {menuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            background: "var(--bg)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            display: "flex",
+            flexDirection: "column",
+            overflowY: "auto",
+          }}
+          className="bg-islamic-pattern"
+        >
+          {/* Drawer Top Header */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "20px 24px",
+              borderBottom: "1px solid var(--border-gold)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div
                 style={{
-                  display: "block",
-                  padding: "14px 0",
-                  fontSize: 15,
-                  fontWeight: 500,
-                  color: pathname === link.href ? "var(--text)" : "var(--muted)",
-                  textDecoration: "none",
-                  borderBottom: "1px solid var(--border-soft)",
+                  position: "relative",
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
+                  overflow: "hidden",
+                  border: "1px solid var(--border-gold)",
+                  background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.3)",
+                  padding: 3,
                 }}
               >
-                {link.label}
-              </Link>
-            ))}
-            <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-              <Link
-                href="/portal/login"
+                <Image
+                  src="/logo.png"
+                  alt={`${companyInfo.name} logo`}
+                  width={46}
+                  height={46}
+                  priority
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                  }}
+                />
+              </div>
+              <span
                 style={{
-                  display: "block",
-                  padding: "10px 0",
-                  fontSize: 14,
-                  color: "var(--muted)",
-                  textDecoration: "none",
+                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontSize: 18,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  color: "var(--text)",
                 }}
               >
-                Client Login
-              </Link>
+                PK IT CONSULTANTS
+              </span>
+            </div>
+
+            <button
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: "50%",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Drawer Navigation Links */}
+          <div style={{ padding: "36px 28px", flex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
+            <span
+              style={{
+                fontSize: 10,
+                fontFamily: "'Inter', sans-serif",
+                letterSpacing: "0.24em",
+                textTransform: "uppercase",
+                color: "#D5AC42",
+              }}
+            >
+              NAVIGATION DIRECTORY
+            </span>
+
+            {NAV_LINKS.map((link, idx) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "12px 0",
+                    borderBottom: "1px solid rgba(213, 172, 66, 0.1)",
+                    textDecoration: "none",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "'Cormorant Garamond', Georgia, serif",
+                      fontSize: 24,
+                      fontWeight: 600,
+                      letterSpacing: "0.08em",
+                      color: active ? "var(--gold)" : "var(--text)",
+                    }}
+                  >
+                    {link.label}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: 11,
+                      letterSpacing: "0.1em",
+                      color: "var(--gold)",
+                    }}
+                  >
+                    0{idx + 1}
+                  </span>
+                </Link>
+              );
+            })}
+
+            {/* Mobile Actions */}
+            <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 14 }}>
               <Link
                 href="/contact"
-                className="btn-primary"
-                style={{ justifyContent: "center", padding: "10px 18px", borderRadius: 6 }}
+                onClick={() => setMenuOpen(false)}
+                className="btn-gold-pill"
+                style={{ width: "100%", justifyContent: "center", padding: "14px 20px" }}
               >
-                Book Consultation <ArrowRight size={14} />
+                <span>Book Consultation</span>
+                <ArrowRight size={14} />
+              </Link>
+
+              <Link
+                href="/portal/login"
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  fontSize: 12,
+                  fontFamily: "'Inter', sans-serif",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "var(--text)",
+                  textDecoration: "none",
+                  border: "1px solid var(--border-gold)",
+                  padding: "12px 20px",
+                  borderRadius: 6,
+                  background: "var(--surface-2)",
+                }}
+              >
+                <User size={14} style={{ color: "var(--gold)" }} />
+                <span>CLIENT LOGIN</span>
               </Link>
             </div>
+
+            {/* Mobile Direct Concierge Coordinates */}
+            <div
+              style={{
+                marginTop: "auto",
+                paddingTop: 28,
+                borderTop: "1px solid var(--border-gold)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+                fontSize: 12,
+                color: "var(--muted)",
+              }}
+            >
+              <a
+                href={`mailto:${companyInfo.email}`}
+                style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--muted)", textDecoration: "none" }}
+              >
+                <Mail size={13} style={{ color: "var(--gold)" }} />
+                <span>{companyInfo.email}</span>
+              </a>
+              <a
+                href={`tel:${companyInfo.phone.replace(/\s+/g, "")}`}
+                style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--muted)", textDecoration: "none" }}
+              >
+                <Phone size={13} style={{ color: "var(--gold)" }} />
+                <span>{companyInfo.phone}</span>
+              </a>
+            </div>
           </div>
-        )}
-      </nav>
+        </div>
+      )}
 
-      <style>{`
-        .nav-link-custom {
-          font-size: 14px;
-          font-weight: 500;
-          color: var(--muted);
-          text-decoration: none;
-          transition: color 0.2s ease;
-          padding: 8px 0;
-          position: relative;
-        }
-        .nav-link-custom:hover {
-          color: var(--text);
-        }
-        .nav-link-custom::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background: var(--blue);
-          transform: scaleX(0);
-          transform-origin: right;
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .nav-link-custom:hover::after {
-          transform: scaleX(1);
-          transform-origin: left;
-        }
-        .nav-link-custom.active {
-          color: var(--text);
-        }
-        .nav-link-custom.active::after {
-          transform: scaleX(1);
-          background: var(--blue);
-        }
-        
-        .client-login-link:hover {
-          color: var(--text) !important;
-        }
-
-        .rotate-icon {
-          transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .hamburger-btn[aria-expanded="true"] .rotate-icon {
-          transform: rotate(90deg);
-        }
-
-        .nav-mobile-menu {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          background: var(--surface);
-          border-bottom: 1px solid var(--border-soft);
-          padding: 16px 24px 24px;
-          display: flex;
-          flex-direction: column;
-          z-index: 49;
-          box-shadow: var(--shadow-premium);
-          backdrop-filter: blur(16px);
-          WebkitBackdropFilter: blur(16px);
-          animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        
-        @keyframes slideDown {
-          from { transform: translateY(-8px); opacity: 0; }
-          to { transform: translateY(0); opacity: 1; }
-        }
-
-        .brand-name {
-          font-size: 18px;
-        }
-        .brand-name-full {
-          display: none;
-        }
-        .brand-name-abbr {
-          display: inline;
-        }
-        .brand-tagline {
-          display: none;
-        }
-
-        @media (min-width: 380px) {
-          .brand-name-full {
-            display: inline;
+      {/* Responsive helper styles for header */}
+      <style jsx global>{`
+        @media (min-width: 1024px) {
+          .nav-desktop {
+            display: flex !important;
           }
-          .brand-name-abbr {
-            display: none;
+          .portal-link-desktop {
+            display: inline-flex !important;
           }
-        }
-
-        @media (min-width: 768px) {
-          .brand-name {
-            font-size: 22px;
+          .btn-gold-pill {
+            display: inline-flex !important;
           }
-          .brand-tagline {
-            display: none;
+          .mobile-toggle {
+            display: none !important;
           }
-        }
-
-        @media (min-width: 900px) {
-          .nav-desktop { display: flex !important; }
-          .nav-mobile-actions { display: none !important; }
-          .brand-name {
-            font-size: 23px;
-          }
-          .brand-tagline {
-            display: none;
-          }
-        }
-
-        @media (min-width: 1100px) {
-          .brand-name {
-            font-size: 26px;
-          }
-          .brand-tagline {
-            display: block;
-            font-size: 13px;
-          }
-        }
-
-        @media (min-width: 1440px) {
-          .brand-name {
-            font-size: 28px;
-          }
-        }
-        @media (max-width: 899px) {
-          .nav-desktop { display: none !important; }
-          .nav-mobile-actions { display: flex !important; }
         }
       `}</style>
     </>

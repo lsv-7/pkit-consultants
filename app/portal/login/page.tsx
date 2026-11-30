@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Shield, Key, Mail, AlertCircle, Eye, EyeOff, Check, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import Image from "next/image";
+import { Key, Mail, AlertCircle, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import { COMPANY } from "@/lib/company";
@@ -36,7 +36,7 @@ export default function PortalLoginPage() {
       } else {
         setError(data.message || "Invalid credentials");
       }
-    } catch (err) {
+    } catch {
       setError("Something went wrong. Please check your connection.");
     } finally {
       setLoading(false);
@@ -44,24 +44,35 @@ export default function PortalLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative bg-[#020617] overflow-hidden px-4">
-      {/* Background decoration */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl" />
+    <div className="min-h-screen flex items-center justify-center relative bg-[var(--bg)] overflow-hidden px-4">
+      {/* Background decoration & geometric pattern */}
+      <div className="bg-islamic-pattern absolute inset-0 opacity-10 pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--gold)]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[var(--gold)]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Form Container */}
-      <div className="w-full max-w-md bg-[#090f24]/60 border border-[#0e204a]/75 backdrop-blur-md rounded-2xl p-8 relative z-10 shadow-2xl shadow-black/60">
+      <div className="w-full max-w-md bg-[var(--surface)] border border-[var(--border-gold)] backdrop-blur-md rounded-2xl p-8 relative z-10 shadow-2xl shadow-black/40">
         
         {/* Branding header */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#0066FF] to-[#38BDF8] flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-blue-500/25 mx-auto mb-4">
-            PK
+          <div className="w-14 h-14 rounded-xl border border-[var(--border-gold)] bg-gradient-to-br from-[#071326] to-[#0d213f] p-2 overflow-hidden flex items-center justify-center shadow-lg shadow-black/30 mx-auto mb-4">
+            <Image
+              src="/logo.png"
+              alt="PK IT Consultants logo"
+              width={64}
+              height={64}
+              priority
+              className="w-full h-full object-contain"
+            />
           </div>
-          <h2 className="font-display font-bold text-2xl text-slate-100 tracking-tight">
-            Client Portal
+          <span className="font-sans text-[10px] text-[var(--gold)] font-semibold tracking-[0.24em] uppercase block mb-1">
+            DUBAI ENTERPRISE GATEWAY
+          </span>
+          <h2 className="font-serif font-bold text-2xl text-[var(--text)] tracking-tight">
+            Client Portal Access
           </h2>
-          <p className="text-xs text-slate-400 mt-1.5">
-            Log in to view project progress, access documents, and manage your account.
+          <p className="text-xs text-[var(--muted)] mt-1.5 leading-relaxed">
+            Log in to inspect milestones, access verified documents, and review invoices.
           </p>
         </div>
 
@@ -76,11 +87,11 @@ export default function PortalLoginPage() {
         <form onSubmit={handleLogin} className="space-y-5">
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <label className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
               Email Address
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 pointer-events-none">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--gold)] pointer-events-none">
                 <Mail size={16} />
               </span>
               <Input
@@ -89,7 +100,7 @@ export default function PortalLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="pl-10 text-xs bg-[#030712]/50 border-[#0e204a] text-slate-200"
+                className="pl-10 text-xs bg-[var(--surface-2)] border-[var(--border-gold)] text-[var(--text)] focus:border-[var(--gold)]"
               />
             </div>
           </div>
@@ -97,15 +108,15 @@ export default function PortalLoginPage() {
           {/* Password */}
           <div className="space-y-1.5">
             <div className="flex justify-between items-center">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <label className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
                 Password
               </label>
-              <Link href="/portal/forgot-password" className="text-[11px] text-[#0066FF] hover:underline font-semibold">
+              <Link href="/portal/forgot-password" className="text-[11px] text-[var(--gold)] hover:underline font-semibold">
                 Forgot Password?
               </Link>
             </div>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 pointer-events-none">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--gold)] pointer-events-none">
                 <Key size={16} />
               </span>
               <Input
@@ -114,12 +125,12 @@ export default function PortalLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="pl-10 pr-10 text-xs bg-[#030712]/50 border-[#0e204a] text-slate-200"
+                className="pl-10 pr-10 text-xs bg-[var(--surface-2)] border-[var(--border-gold)] text-[var(--text)] focus:border-[var(--gold)]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-200"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-[var(--muted)] hover:text-[var(--text)]"
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -133,27 +144,27 @@ export default function PortalLoginPage() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded border-[#0e204a] bg-[#030712]/50 text-[#0066FF] focus:ring-offset-0 focus:ring-0 w-3.5 h-3.5"
+                className="rounded border-[var(--border-gold)] bg-[var(--surface-2)] text-[var(--gold)] focus:ring-0 w-3.5 h-3.5"
               />
-              <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
+              <span className="text-xs text-[var(--muted)] group-hover:text-[var(--text)] transition-colors">
                 Remember this device
               </span>
             </label>
           </div>
 
           {/* Submit */}
-          <Button
+          <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#0066FF] hover:bg-blue-600 font-semibold text-xs py-2.5 rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-blue-500/10 mt-2"
+            className="btn-gold-pill w-full justify-center py-3 text-xs tracking-wider"
           >
             {loading ? "Authenticating..." : "Access Portal"}
-            {!loading && <ArrowRight size={15} />}
-          </Button>
+            {!loading && <ArrowRight size={14} />}
+          </button>
         </form>
 
         {/* Footer */}
-        <div className="text-center mt-6 pt-5 border-t border-[#0e204a]/40 text-[11px] text-slate-500">
+        <div className="text-center mt-6 pt-5 border-t border-[#D5AC42]/15 text-[11px] text-[#9CAAC0]">
           Need assistance? Contact your {COMPANY.name.split(" ")[0]} project manager.
         </div>
       </div>

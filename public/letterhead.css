@@ -1,0 +1,317 @@
+/* PK IT Consultants Official Corporate Letterhead Stylesheet
+ * Designed to match the Official PK IT Consultants Letterhead specification
+ * High-resolution screen preview and 300+ DPI A4 PDF / print output.
+ */
+
+:root {
+  --lh-navy: #0A2540;
+  --lh-navy-dark: #071326;
+  --lh-blue: #2563EB;
+  --lh-gold: #C89B3C;
+  --lh-gold-warm: #D4AF37;
+  --lh-text-main: #0F172A;
+  --lh-text-muted: #475569;
+  --lh-border: #E2E8F0;
+  --lh-bg-subtle: #F8FAFC;
+}
+
+/* Reset for Letterhead Box Model */
+.letterhead-sheet * {
+  box-sizing: border-box;
+}
+
+/* Screen Mode Layout */
+@media screen {
+  .letterhead-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    background-color: #ffffff;
+    background-image: url('/letterhead-template.png');
+    background-size: 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    color: var(--lh-text-main);
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 195px 75px 145px 75px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin-bottom: 32px;
+  }
+}
+
+/* Print Mode Layout overrides */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  .letterhead-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    background-image: url('/letterhead-template.png') !important;
+    background-size: 100% 100% !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    padding: 46mm 18mm 34mm 18mm !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+  }
+
+  .letterhead-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+/* Content Container */
+.letterhead-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Continuation Header Strip (Pages 2+) */
+.letterhead-continuation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #CBD5E1;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.letterhead-continuation-brand {
+  font-weight: 700;
+  color: #0A2540;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.letterhead-continuation-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Meta Grid (Reference, Date, Recipient) */
+.letterhead-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.letterhead-recipient-box {
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #1E293B;
+}
+
+.letterhead-recipient-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lh-gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.letterhead-recipient-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0A2540;
+}
+
+.letterhead-recipient-detail {
+  font-size: 13px;
+  color: #334155;
+}
+
+.letterhead-doc-meta {
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+
+.letterhead-meta-item {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.letterhead-meta-item strong {
+  color: #0A2540;
+  font-weight: 600;
+}
+
+.letterhead-meta-item span {
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subject Line */
+.letterhead-subject-box {
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  background: rgba(10, 37, 64, 0.04);
+  border-left: 3px solid var(--lh-gold);
+  border-radius: 0 4px 4px 0;
+}
+
+.letterhead-subject-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0A2540;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+/* Body Content */
+.letterhead-body {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #1E293B;
+  flex: 1;
+}
+
+.letterhead-body p {
+  margin-bottom: 14px;
+}
+
+.letterhead-body strong {
+  font-weight: 700;
+  color: #0A2540;
+}
+
+.letterhead-body em {
+  font-style: italic;
+}
+
+.letterhead-body u {
+  text-decoration: underline;
+}
+
+.letterhead-body ul,
+.letterhead-body ol {
+  margin: 10px 0 16px 20px;
+}
+
+.letterhead-body li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+/* Reference Notes / Attachments */
+.letterhead-notes-box {
+  margin-top: 18px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.letterhead-notes-label {
+  font-weight: 700;
+  color: #0A2540;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+/* Closing & Signatory Block */
+.letterhead-closing-area {
+  margin-top: 24px;
+  page-break-inside: avoid;
+}
+
+.letterhead-signatory {
+  display: inline-block;
+  min-width: 220px;
+}
+
+.letterhead-closing-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.letterhead-signature-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin: 4px 0;
+  display: block;
+}
+
+.letterhead-signatory-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0A2540;
+  line-height: 1.2;
+}
+
+.letterhead-signatory-title {
+  font-size: 12px;
+  color: var(--lh-gold);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.letterhead-signatory-org {
+  font-size: 11.5px;
+  color: #475569;
+  margin-top: 1px;
+}
+
+/* Page Number in Bottom Right */
+.letterhead-page-num {
+  position: absolute;
+  bottom: 18px;
+  right: 24px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 10;
+}

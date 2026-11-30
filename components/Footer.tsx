@@ -3,16 +3,15 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { getCompanyInfo, getServices } from "@/lib/content";
-import { COMPANY } from "@/lib/company";
+import { Mail, Phone, MapPin, ArrowRight, Shield } from "lucide-react";
+import { getCompanyInfo } from "@/lib/content";
 
 const COMPANY_LINKS = [
-  { href: "/about", label: "About Us" },
-  { href: "/services", label: "Services" },
-  { href: "/industries", label: "Industries" },
-  { href: "/contact", label: "Contact" },
-  { href: "/portal/login", label: "Client Login" },
+  { href: "/about", label: "About Our Firm" },
+  { href: "/services", label: "Engineering Disciplines" },
+  { href: "/industries", label: "Enterprise Sectors" },
+  { href: "/contact", label: "Book Consultation" },
+  { href: "/portal/login", label: "Client Portal Access" },
 ];
 
 interface FooterProps {
@@ -29,11 +28,9 @@ interface FooterProps {
   services?: any[];
 }
 
-export default function Footer({ settings, services }: FooterProps) {
+export default function Footer({ settings }: FooterProps) {
   const pathname = usePathname();
   const companyInfo = settings || getCompanyInfo();
-  const serviceList = services || getServices();
-
 
   if (pathname.startsWith("/admin")) return null;
 
@@ -41,66 +38,214 @@ export default function Footer({ settings, services }: FooterProps) {
     <footer
       style={{
         background: "var(--surface)",
-        borderTop: "1px solid var(--border-soft)",
+        borderTop: "1px solid var(--border-gold)",
+        position: "relative",
+        overflow: "hidden",
       }}
       aria-label="Site footer"
     >
-      {/* Main footer grid */}
+      {/* Subtle Geometric Background Pattern */}
+      <div
+        className="bg-islamic-pattern"
+        style={{
+          position: "absolute",
+          inset: 0,
+          opacity: 0.08,
+          pointerEvents: "none",
+        }}
+      />
+
       <div
         className="max-wrap"
-        style={{ padding: "64px 24px 48px" }}
+        style={{
+          padding: "80px 28px 40px",
+          position: "relative",
+          zIndex: 1,
+        }}
       >
-        <div className="footer-grid">
-          {/* Brand column */}
-          <div style={{ gridColumn: "span 2" }} className="footer-brand-col">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: 48,
+            marginBottom: 60,
+          }}
+        >
+          {/* Brand Column */}
+          <div style={{ maxWidth: 360 }}>
             <Link
               href="/"
-              style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none", marginBottom: 20 }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 14,
+                textDecoration: "none",
+                marginBottom: 20,
+              }}
             >
-              <Image src="/logo.png" alt={companyInfo.name} width={36} height={36} style={{ borderRadius: 8 }} />
-              <span className="font-display" style={{ fontSize: 18, fontWeight: 700, color: "var(--text)" }}>
-                {COMPANY.name.split(" ")[0]}<span style={{ color: "var(--blue)" }}>.</span>
+              {/* Original Finalized PK IT Consultants Logo */}
+              <div
+                style={{
+                  position: "relative",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 8,
+                  overflow: "hidden",
+                  border: "1px solid var(--border-gold)",
+                  background: "linear-gradient(135deg, #071326 0%, #0d213f 100%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.35)",
+                  padding: 3,
+                }}
+              >
+                <Image
+                  src="/logo.png"
+                  alt={companyInfo.name}
+                  width={54}
+                  height={54}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                  }}
+                />
+              </div>
+
+              <span
+                style={{
+                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  color: "var(--text)",
+                  lineHeight: 1,
+                }}
+              >
+                PK IT CONSULTANTS
               </span>
             </Link>
-            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.75, maxWidth: 280 }}>
-              {companyInfo.tagline}. Premium IT consultancy, AI solutions, and software development based in {companyInfo.address}.
+
+            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, marginBottom: 24 }}>
+              Connecting Business with Technology. We architect high-concurrency software, custom AI solutions, and high-performance mobile systems for startups, SMBs, and enterprises.
             </p>
-            <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 10 }}>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <a
                 href={`mailto:${companyInfo.email}`}
-                style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--muted)", fontSize: 13, textDecoration: "none", transition: "color 0.2s" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  color: "var(--text)",
+                  fontSize: 13.5,
+                  textDecoration: "none",
+                }}
+                className="hover-gold"
               >
-                <Mail size={14} style={{ color: "var(--blue)", flexShrink: 0 }} />
-                {companyInfo.email}
+                <div
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 6,
+                    background: "rgba(213, 172, 66, 0.12)",
+                    border: "1px solid var(--border-gold)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Mail size={13} style={{ color: "var(--gold)" }} />
+                </div>
+                <span>{companyInfo.email}</span>
               </a>
+
               <a
                 href={`tel:${companyInfo.phone.replace(/\s+/g, "")}`}
-                style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--muted)", fontSize: 13, textDecoration: "none" }}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  color: "var(--muted)",
+                  fontSize: 13.5,
+                  textDecoration: "none",
+                }}
+                className="hover-gold"
               >
-                <Phone size={14} style={{ color: "var(--blue)", flexShrink: 0 }} />
-                {companyInfo.phone}
+                <div
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 6,
+                    background: "var(--surface-2)",
+                    border: "1px solid var(--border-gold)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Phone size={13} style={{ color: "var(--gold)" }} />
+                </div>
+                <span>{companyInfo.phone}</span>
               </a>
-              <span style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "var(--muted)", fontSize: 13 }}>
-                <MapPin size={14} style={{ color: "var(--blue)", flexShrink: 0, marginTop: 2 }} />
-                {companyInfo.address}
-              </span>
+
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "var(--muted)", fontSize: 13 }}>
+                <div
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 6,
+                    background: "var(--surface-2)",
+                    border: "1px solid var(--border-gold)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    marginTop: 2,
+                  }}
+                >
+                  <MapPin size={13} style={{ color: "var(--gold)" }} />
+                </div>
+                <span>{companyInfo.address}</span>
+              </div>
             </div>
           </div>
 
-          {/* Company links */}
+          {/* Core Disciplines */}
           <div>
-            <h3
-              className="font-display"
-              style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 20 }}
+            <h4
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: "var(--gold)",
+                marginBottom: 20,
+              }}
             >
-              Company
-            </h3>
+              DISCIPLINES
+            </h4>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-              {COMPANY_LINKS.map((item) => (
-                <li key={item.href}>
+              {[
+                { label: "AI Solutions & Agent Swarms", href: "/services" },
+                { label: "Custom Software Development", href: "/services" },
+                { label: "Strategic IT Consultancy", href: "/services" },
+                { label: "Mobile Application Systems", href: "/services" },
+                { label: "Enterprise Cloud Architecture", href: "/services" },
+              ].map((item) => (
+                <li key={item.label}>
                   <Link
                     href={item.href}
-                    style={{ color: "var(--muted)", fontSize: 14, textDecoration: "none", transition: "color 0.2s ease" }}
+                    style={{
+                      color: "var(--muted)",
+                      fontSize: 13.5,
+                      textDecoration: "none",
+                      transition: "color 0.2s ease",
+                    }}
+                    className="hover-gold"
                   >
                     {item.label}
                   </Link>
@@ -109,115 +254,135 @@ export default function Footer({ settings, services }: FooterProps) {
             </ul>
           </div>
 
-          {/* Services links */}
+          {/* Company Links */}
           <div>
-            <h3
-              className="font-display"
-              style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 20 }}
+            <h4
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: "var(--gold)",
+                marginBottom: 20,
+              }}
             >
-              Services
-            </h3>
+              COMPANY
+            </h4>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-              {serviceList.map((s) => (
-                <li key={s.id}>
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.label}>
                   <Link
-                    href="/services"
-                    style={{ color: "var(--muted)", fontSize: 14, textDecoration: "none", transition: "color 0.2s ease" }}
+                    href={item.href}
+                    style={{
+                      color: "var(--muted)",
+                      fontSize: 13.5,
+                      textDecoration: "none",
+                      transition: "color 0.2s ease",
+                    }}
+                    className="hover-gold"
                   >
-                    {s.title}
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* CTA column */}
+          {/* Client Portal & Compliance */}
           <div>
-            <h3
-              className="font-display"
-              style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 20 }}
+            <h4
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: "var(--gold)",
+                marginBottom: 20,
+              }}
             >
-              Get Started
-            </h3>
-            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, marginBottom: 20 }}>
-              Ready to build something great? Let&apos;s start with a free consultation.
-            </p>
-            <Link href="/contact" className="btn-primary" style={{ fontSize: 13 }}>
-              Book Consultation <ArrowUpRight size={14} />
-            </Link>
-            <div style={{ marginTop: 28 }}>
-              <a
-                href={companyInfo.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              CLIENT ECOSYSTEM
+            </h4>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <Link
+                href="/portal/login"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: 8,
-                  color: "#25D366",
-                  fontSize: 13,
-                  fontWeight: 500,
-                  textDecoration: "none",
-                  border: "1px solid rgba(37,211,102,0.3)",
+                  justifyContent: "space-between",
+                  padding: "12px 18px",
                   borderRadius: 8,
-                  padding: "8px 14px",
-                  transition: "background 0.2s ease",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
+                  fontSize: 12.5,
+                  textDecoration: "none",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                }}
+                className="hover:border-[#D5AC42]"
+              >
+                <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <Shield size={14} style={{ color: "var(--gold)" }} />
+                  <span>Client Portal</span>
+                </span>
+                <ArrowRight size={13} style={{ color: "var(--gold)" }} />
+              </Link>
+
+              <div
+                style={{
+                  padding: "14px 16px",
+                  borderRadius: 8,
+                  border: "1px solid var(--border-gold)",
+                  background: "var(--surface-2)",
+                  fontSize: 11.5,
+                  color: "var(--muted)",
+                  lineHeight: 1.5,
                 }}
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                </svg>
-                Chat on WhatsApp
-              </a>
+                <strong style={{ color: "var(--gold)", display: "block", marginBottom: 2 }}>
+                  ENTERPRISE DATA PRIVACY
+                </strong>
+                Architecting secure digital platforms aligned with regional standards and enterprise SLAs.
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div
-        style={{ borderTop: "1px solid var(--border-soft)", padding: "20px 24px" }}
-      >
+        {/* Bottom Legal / Regulatory Bar */}
         <div
-          className="max-wrap"
-          style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}
+          style={{
+            paddingTop: 28,
+            borderTop: "1px solid var(--border-gold)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 16,
+            fontSize: 11.5,
+            color: "var(--muted)",
+          }}
         >
-          <p style={{ color: "var(--muted-2)", fontSize: 13 }}>
-            © {new Date().getFullYear()} {companyInfo.name}. All rights reserved.
-          </p>
-          <p style={{ color: "var(--muted-2)", fontSize: 13 }}>
-            {companyInfo.address}
-          </p>
+          <div>
+            © {new Date().getFullYear()} PK IT Consultants. All rights reserved.
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+            <Link
+              href="/attribution"
+              style={{ color: "var(--muted)", textDecoration: "none", transition: "color 0.2s" }}
+              className="hover-gold"
+            >
+              Photography Credits &amp; Licensing
+            </Link>
+            <span>•</span>
+            <span style={{ color: "var(--gold)" }}>Connecting Business with Technology</span>
+            <span>•</span>
+            <span>Deira, Dubai, UAE</span>
+          </div>
         </div>
       </div>
-
-      <style>{`
-        .footer-grid {
-          display: grid;
-          grid-template-columns: 2fr 1fr 1fr 1fr;
-          gap: 48px 40px;
-        }
-        .footer-brand-col {
-          grid-column: span 1 !important;
-        }
-        @media (max-width: 900px) {
-          .footer-grid {
-            grid-template-columns: 1fr 1fr;
-          }
-          .footer-brand-col {
-            grid-column: span 2 !important;
-          }
-        }
-        @media (max-width: 540px) {
-          .footer-grid {
-            grid-template-columns: 1fr;
-          }
-          .footer-brand-col {
-            grid-column: span 1 !important;
-          }
-        }
-        footer a:hover { color: var(--text) !important; }
-      `}</style>
     </footer>
   );
 }

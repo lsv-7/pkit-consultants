@@ -199,7 +199,7 @@ export class CommunicationService {
     const html = templates.consultationConfirmationEmail({ clientName });
     return this.sendEmail({
       recipient: recipientEmail,
-      subject: "Thank you for contacting PKIT Consultants",
+      subject: "Thank you for contacting PK IT Consultants",
       html,
       type: "CONSULTATION_CONFIRMATION",
       leadId,
@@ -217,7 +217,7 @@ export class CommunicationService {
       submissionTime: new Date().toLocaleString(),
     });
     return this.sendEmail({
-      recipient: COMPANY.email,
+      recipient: process.env.ADMIN_NOTIFICATION_EMAIL || process.env.FROM_EMAIL || COMPANY.email,
       subject: `New Consultation Request – ${company || "Individual"}`,
       html,
       type: "ADMIN_NOTIFICATION",

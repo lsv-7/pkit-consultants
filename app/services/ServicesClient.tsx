@@ -15,10 +15,6 @@ import {
   ChevronDown,
   CheckCircle2,
   Calendar,
-  Layers,
-  Database,
-  Cpu,
-  GitBranch,
   PhoneCall,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -102,7 +98,7 @@ const detailedServiceDetails: Record<
     headline: "Zero-trust system design to safeguard intellectual property",
     problems: [
       "Vulnerability to ransomware, SQL injections, and data breaches",
-      "Lack of compliance with local and international data security standards (GDPR, UAE NESA)",
+      "Lack of alignment with regional and international data security best practices (e.g. encryption, least-privilege access)",
       "Unsecured API endpoints exposing private user coordinates to external threats",
     ],
     idealFor: "Fintech applications, healthcare systems, and corporate entities storing sensitive client or transaction records.",
@@ -175,7 +171,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
   const faqs = [
     {
       q: "How long does a typical software project take?",
-      a: "Discovery and design prototypes generally take 3–5 weeks. Core development cycles scale based on feature complexity, with initial production betas shipping in 2 to 4 months. We provide detailed timeline estimates after scoping workshops.",
+      a: "Discovery and design prototypes generally take 3–5 weeks. Core development cycles scale based on feature complexity, with initial production betas shipping in 2 to 4 months. We provide detailed timeline estimates after technical discovery workshops.",
     },
     {
       q: "Do you work with startups as well as established enterprises?",
@@ -196,49 +192,68 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
   ];
 
   return (
-    <div className="pkit-root-page" style={{ position: "relative", minHeight: "100vh", overflow: "hidden" }}>
-      {/* Dynamic Backgrounds matching home */}
-      <div className="bg-grid" style={{ opacity: 0.3 }} />
-      <div className="glow-blue" style={{ top: -100, right: "10%", opacity: 0.25 }} />
-      <div className="glow-blue" style={{ top: 800, left: "-10%", opacity: 0.15 }} />
+    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)" }}>
+      {/* Geometric Background Lattice */}
+      <div
+        className="bg-islamic-pattern"
+        style={{
+          position: "absolute",
+          inset: 0,
+          opacity: 0.12,
+          pointerEvents: "none",
+        }}
+      />
 
       <div style={{ position: "relative", zIndex: 1 }}>
         {/* 1. HERO SECTION */}
-        <section style={{ paddingTop: 80, paddingBottom: 80 }} className="max-wrap">
-          <div style={{ maxWidth: 840, margin: "0 auto", textAlign: "center", padding: "0 20px" }}>
+        <section style={{ paddingTop: 90, paddingBottom: 80 }} className="max-wrap">
+          <div style={{ maxWidth: 880, margin: "0 auto", textAlign: "center", padding: "0 24px" }}>
             <Reveal>
-              <span className="eyebrow" style={{ letterSpacing: "0.08em" }}>
-                Technology Solutions
-              </span>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+                <span style={{ width: 6, height: 6, transform: "rotate(45deg)", background: "#D5AC42" }} />
+                <span
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 11,
+                    fontWeight: 600,
+                    letterSpacing: "0.26em",
+                    textTransform: "uppercase",
+                    color: "#D5AC42",
+                  }}
+                >
+                  OUR CAPABILITIES
+                </span>
+                <span style={{ width: 6, height: 6, transform: "rotate(45deg)", background: "#D5AC42" }} />
+              </div>
             </Reveal>
             <Reveal delay={80}>
               <h1
-                className="font-display"
+                className="font-serif"
                 style={{
-                  fontSize: "clamp(34px, 5.5vw, 62px)",
-                  fontWeight: 800,
-                  color: "var(--text)",
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.03em",
-                  marginTop: 18,
+                  fontSize: "clamp(24px, 3.2vw, 36px)",
+                  fontWeight: 700,
+                  color: "#F4F0E8",
+                  lineHeight: 1.14,
+                  letterSpacing: "-0.015em",
+                  textTransform: "uppercase",
+                  marginTop: 14,
                 }}
               >
-                Engineering Digital Solutions That Scale Businesses
+                CAPABILITIES ENGINEERED FOR AMBITION
               </h1>
             </Reveal>
             <Reveal delay={160}>
               <p
                 style={{
-                  color: "var(--muted)",
-                  fontSize: "clamp(15px, 2vw, 18.5px)",
+                  color: "#9CAAC0",
+                  fontSize: "clamp(15px, 1.8vw, 17.5px)",
                   lineHeight: 1.7,
-                  marginTop: 22,
-                  maxWidth: 680,
+                  marginTop: 20,
+                  maxWidth: 720,
                   marginInline: "auto",
                 }}
               >
-                At {companyInfo.name}, we build robust digital platforms, deploy secure artificial intelligence solutions,
-                architect cloud environments, and modernize legacy software. We write clean, tested code that drives profit.
+                At {companyInfo.name}, we architect high-concurrency software platforms, deploy sovereign artificial intelligence pipelines, and modernize mission-critical systems with veteran senior engineers.
               </p>
             </Reveal>
             <Reveal delay={240}>
@@ -252,12 +267,12 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                   flexWrap: "wrap",
                 }}
               >
-                <Link href="/contact" className="btn-primary" style={{ padding: "13px 28px", fontSize: 15 }}>
-                  Book Consultation <ArrowRight size={16} />
+                <Link href="/contact" className="btn-gold-pill" style={{ padding: "14px 32px" }}>
+                  Book a Consultation <ArrowRight size={14} />
                 </Link>
-                <Link href="/contact" className="btn-secondary" style={{ padding: "13px 28px", fontSize: 15 }}>
-                  Contact Us
-                </Link>
+                <a href="#services-overview" className="btn-gold-outline" style={{ padding: "14px 28px" }}>
+                  Explore Capabilities
+                </a>
               </div>
             </Reveal>
           </div>
@@ -268,7 +283,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Services Catalog</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Our Core Technical Capabilities
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
@@ -386,7 +401,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 64, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Deep Dive</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Service Implementations & Workflows
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 580, marginInline: "auto" }}>
@@ -396,7 +411,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 88 }}>
-            {services.map((s, idx) => {
+            {services.map((s) => {
               const IconComp = iconMap[s.icon] || Code2;
               const details = detailedServiceDetails[s.slug] || {
                 headline: `High-quality development frameworks for ${s.title}`,
@@ -618,8 +633,8 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Our Value</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
-                Why Choose PKIT Consultants?
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
+                Why Choose PK IT Consultants?
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
                 We act as a committed technology partner, focusing on code quality, infrastructure safety, and transparent communication.
@@ -673,7 +688,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Help Center</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Frequently Asked Questions
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
@@ -751,58 +766,43 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
         <section style={{ paddingBottom: 112, paddingTop: 64 }} className="max-wrap">
           <div
             style={{
-              background: "linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%)",
-              border: "1px solid var(--border)",
+              background: "linear-gradient(135deg, #0A2540 0%, #06111F 100%)",
+              border: "1px solid rgba(200, 155, 60, 0.35)",
               borderRadius: 20,
               padding: "64px 40px",
               textAlign: "center",
               position: "relative",
               overflow: "hidden",
-              boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.7)",
+              boxShadow: "0 22px 50px -10px rgba(0, 0, 0, 0.6)",
             }}
           >
-            {/* Subtle glow behind card */}
-            <div
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                width: 250,
-                height: 250,
-                background: "var(--blue)",
-                borderRadius: "50%",
-                filter: "blur(140px)",
-                opacity: 0.15,
-                pointerEvents: "none",
-              }}
-            />
-
             <div style={{ position: "relative", zIndex: 1 }}>
               <Reveal>
-                <span className="eyebrow">Start Your Project</span>
+                <span className="badge-gold font-mono" style={{ padding: "6px 14px", borderRadius: 999, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 16 }}>
+                  DUBAI ARCHITECTURE REVIEW • SENIOR SQUADS
+                </span>
                 <h2
                   className="font-display"
                   style={{
-                    fontSize: "clamp(26px, 4vw, 42px)",
+                    fontSize: "clamp(24px, 2.8vw, 34px)",
                     fontWeight: 700,
                     marginTop: 14,
-                    color: "var(--text)",
+                    color: "#ffffff",
                   }}
                 >
-                  Ready to Build Your Next Digital Product?
+                  Ready to Build Your Next Scalable Digital Platform?
                 </h2>
                 <p
                   style={{
-                    color: "var(--muted)",
+                    color: "rgba(255, 255, 255, 0.8)",
                     fontSize: 16.5,
-                    lineHeight: 1.65,
-                    marginTop: 14,
-                    maxWidth: 580,
+                    lineHeight: 1.7,
+                    marginTop: 16,
+                    maxWidth: 620,
                     marginInline: "auto",
                   }}
                 >
-                  Book a free technology audit or scoping review. Our senior engineers will evaluate your architecture and provide actionable insights.
+                  Book an architecture audit or consultation. Our senior software engineers in Dubai will evaluate your systems and provide actionable architectural specifications.
                 </p>
               </Reveal>
               <Reveal delay={120}>
@@ -812,12 +812,23 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                     gap: 16,
                     justifyContent: "center",
                     alignItems: "center",
-                    marginTop: 32,
+                    marginTop: 36,
                     flexWrap: "wrap",
                   }}
                 >
-                  <Link href="/contact" className="btn-primary" style={{ padding: "12px 26px" }}>
-                    <Calendar size={15} style={{ marginRight: 6 }} /> Book Consultation
+                  <Link
+                    href="/contact"
+                    className="btn-primary"
+                    style={{
+                      padding: "14px 30px",
+                      fontSize: 15,
+                      fontWeight: 600,
+                      borderRadius: 10,
+                      background: "linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%)",
+                      boxShadow: "0 6px 20px -4px rgba(37, 99, 235, 0.6)",
+                    }}
+                  >
+                    <Calendar size={16} style={{ marginRight: 6 }} /> Book Technical Consultation
                   </Link>
                   <a
                     href={companyInfo.whatsappLink}
@@ -825,25 +836,32 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                     rel="noopener noreferrer"
                     className="btn-secondary"
                     style={{
-                      padding: "12px 26px",
-                      background: "rgba(37, 211, 102, 0.08)",
-                      borderColor: "rgba(37, 211, 102, 0.3)",
+                      padding: "14px 28px",
+                      background: "rgba(37, 211, 102, 0.1)",
+                      borderColor: "rgba(37, 211, 102, 0.35)",
                       color: "#25D366",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "rgba(37, 211, 102, 0.14)";
-                      e.currentTarget.style.borderColor = "rgba(37, 211, 102, 0.5)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "rgba(37, 211, 102, 0.08)";
-                      e.currentTarget.style.borderColor = "rgba(37, 211, 102, 0.3)";
+                      fontSize: 15,
+                      fontWeight: 600,
+                      borderRadius: 10,
                     }}
                   >
-                    <PhoneCall size={14} style={{ marginRight: 6 }} /> WhatsApp
+                    <PhoneCall size={15} style={{ marginRight: 6 }} /> WhatsApp Concierge
                   </a>
-                  <Link href="/contact" className="btn-secondary" style={{ padding: "12px 26px" }}>
-                    Contact Us
-                  </Link>
+                  <a
+                    href="mailto:info@pkitconsultants.com"
+                    className="btn-secondary"
+                    style={{
+                      padding: "14px 28px",
+                      background: "rgba(255, 255, 255, 0.06)",
+                      borderColor: "rgba(200, 155, 60, 0.35)",
+                      color: "var(--gold)",
+                      fontSize: 15,
+                      fontWeight: 600,
+                      borderRadius: 10,
+                    }}
+                  >
+                    info@pkitconsultants.com
+                  </a>
                 </div>
               </Reveal>
             </div>
