@@ -37,8 +37,8 @@ export default function Footer({ settings }: FooterProps) {
   return (
     <footer
       style={{
-        background: "#071326",
-        borderTop: "1px solid rgba(213, 172, 66, 0.22)",
+        background: "var(--surface)",
+        borderTop: "1px solid var(--border-gold)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -50,7 +50,7 @@ export default function Footer({ settings }: FooterProps) {
         style={{
           position: "absolute",
           inset: 0,
-          opacity: 0.1,
+          opacity: 0.08,
           pointerEvents: "none",
         }}
       />
@@ -87,11 +87,11 @@ export default function Footer({ settings }: FooterProps) {
               <div
                 style={{
                   position: "relative",
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
                   borderRadius: 8,
                   overflow: "hidden",
-                  border: "1px solid rgba(213, 172, 66, 0.28)",
+                  border: "1px solid var(--border-gold)",
                   background: "#FFFFFF",
                   display: "flex",
                   alignItems: "center",
@@ -114,35 +114,21 @@ export default function Footer({ settings }: FooterProps) {
                 />
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <span
-                  style={{
-                    fontFamily: "'Cormorant Garamond', Georgia, serif",
-                    fontSize: 18,
-                    fontWeight: 700,
-                    letterSpacing: "0.12em",
-                    color: "#F4F0E8",
-                  }}
-                >
-                  PK IT CONSULTANTS
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 8.5,
-                    fontWeight: 600,
-                    letterSpacing: "0.24em",
-                    textTransform: "uppercase",
-                    color: "#D5AC42",
-                    marginTop: 2,
-                  }}
-                >
-                  TECHNOLOGY · CONSULTING · SOLUTIONS
-                </span>
-              </div>
+              <span
+                style={{
+                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  color: "var(--text)",
+                  lineHeight: 1,
+                }}
+              >
+                PK IT CONSULTANTS
+              </span>
             </Link>
 
-            <p style={{ color: "#9CAAC0", fontSize: 14, lineHeight: 1.7, marginBottom: 24 }}>
+            <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, marginBottom: 24 }}>
               Connecting Business with Technology. We architect high-concurrency software, custom AI solutions, and high-performance mobile systems for startups, SMBs, and enterprises.
             </p>
 
@@ -153,7 +139,7 @@ export default function Footer({ settings }: FooterProps) {
                   display: "flex",
                   alignItems: "center",
                   gap: 10,
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   fontSize: 13.5,
                   textDecoration: "none",
                 }}
@@ -165,13 +151,13 @@ export default function Footer({ settings }: FooterProps) {
                     height: 28,
                     borderRadius: 6,
                     background: "rgba(213, 172, 66, 0.12)",
-                    border: "1px solid rgba(213, 172, 66, 0.3)",
+                    border: "1px solid var(--border-gold)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  <Mail size={13} style={{ color: "#D5AC42" }} />
+                  <Mail size={13} style={{ color: "var(--gold)" }} />
                 </div>
                 <span>{companyInfo.email}</span>
               </a>
@@ -182,7 +168,7 @@ export default function Footer({ settings }: FooterProps) {
                   display: "flex",
                   alignItems: "center",
                   gap: 10,
-                  color: "#9CAAC0",
+                  color: "var(--muted)",
                   fontSize: 13.5,
                   textDecoration: "none",
                 }}
@@ -193,26 +179,26 @@ export default function Footer({ settings }: FooterProps) {
                     width: 28,
                     height: 28,
                     borderRadius: 6,
-                    background: "rgba(16, 30, 54, 0.8)",
-                    border: "1px solid rgba(213, 172, 66, 0.2)",
+                    background: "var(--surface-2)",
+                    border: "1px solid var(--border-gold)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  <Phone size={13} style={{ color: "#D5AC42" }} />
+                  <Phone size={13} style={{ color: "var(--gold)" }} />
                 </div>
                 <span>{companyInfo.phone}</span>
               </a>
 
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "#9CAAC0", fontSize: 13 }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "var(--muted)", fontSize: 13 }}>
                 <div
                   style={{
                     width: 28,
                     height: 28,
                     borderRadius: 6,
-                    background: "rgba(16, 30, 54, 0.8)",
-                    border: "1px solid rgba(213, 172, 66, 0.2)",
+                    background: "var(--surface-2)",
+                    border: "1px solid var(--border-gold)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -220,7 +206,7 @@ export default function Footer({ settings }: FooterProps) {
                     marginTop: 2,
                   }}
                 >
-                  <MapPin size={13} style={{ color: "#D5AC42" }} />
+                  <MapPin size={13} style={{ color: "var(--gold)" }} />
                 </div>
                 <span>{companyInfo.address}</span>
               </div>
@@ -236,7 +222,7 @@ export default function Footer({ settings }: FooterProps) {
                 fontWeight: 600,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#D5AC42",
+                color: "var(--gold)",
                 marginBottom: 20,
               }}
             >
@@ -254,7 +240,7 @@ export default function Footer({ settings }: FooterProps) {
                   <Link
                     href={item.href}
                     style={{
-                      color: "#9CAAC0",
+                      color: "var(--muted)",
                       fontSize: 13.5,
                       textDecoration: "none",
                       transition: "color 0.2s ease",
@@ -277,7 +263,7 @@ export default function Footer({ settings }: FooterProps) {
                 fontWeight: 600,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#D5AC42",
+                color: "var(--gold)",
                 marginBottom: 20,
               }}
             >
@@ -289,7 +275,7 @@ export default function Footer({ settings }: FooterProps) {
                   <Link
                     href={item.href}
                     style={{
-                      color: "#9CAAC0",
+                      color: "var(--muted)",
                       fontSize: 13.5,
                       textDecoration: "none",
                       transition: "color 0.2s ease",
@@ -312,7 +298,7 @@ export default function Footer({ settings }: FooterProps) {
                 fontWeight: 600,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#D5AC42",
+                color: "var(--gold)",
                 marginBottom: 20,
               }}
             >
@@ -328,9 +314,9 @@ export default function Footer({ settings }: FooterProps) {
                   justifyContent: "space-between",
                   padding: "12px 18px",
                   borderRadius: 8,
-                  background: "rgba(16, 30, 54, 0.8)",
-                  border: "1px solid rgba(213, 172, 66, 0.25)",
-                  color: "#F4F0E8",
+                  background: "var(--surface-2)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--text)",
                   fontSize: 12.5,
                   textDecoration: "none",
                   fontWeight: 600,
@@ -339,24 +325,24 @@ export default function Footer({ settings }: FooterProps) {
                 className="hover:border-[#D5AC42]"
               >
                 <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Shield size={14} style={{ color: "#D5AC42" }} />
+                  <Shield size={14} style={{ color: "var(--gold)" }} />
                   <span>Client Portal</span>
                 </span>
-                <ArrowRight size={13} style={{ color: "#D5AC42" }} />
+                <ArrowRight size={13} style={{ color: "var(--gold)" }} />
               </Link>
 
               <div
                 style={{
                   padding: "14px 16px",
                   borderRadius: 8,
-                  border: "1px solid rgba(213, 172, 66, 0.15)",
-                  background: "rgba(10, 23, 48, 0.4)",
+                  border: "1px solid var(--border-gold)",
+                  background: "var(--surface-2)",
                   fontSize: 11.5,
-                  color: "#9CAAC0",
+                  color: "var(--muted)",
                   lineHeight: 1.5,
                 }}
               >
-                <strong style={{ color: "#D5AC42", display: "block", marginBottom: 2 }}>
+                <strong style={{ color: "var(--gold)", display: "block", marginBottom: 2 }}>
                   ENTERPRISE DATA PRIVACY
                 </strong>
                 Architecting secure digital platforms aligned with regional standards and enterprise SLAs.
@@ -369,14 +355,14 @@ export default function Footer({ settings }: FooterProps) {
         <div
           style={{
             paddingTop: 28,
-            borderTop: "1px solid rgba(213, 172, 66, 0.14)",
+            borderTop: "1px solid var(--border-gold)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: 16,
             fontSize: 11.5,
-            color: "#6B7B96",
+            color: "var(--muted)",
           }}
         >
           <div>
@@ -385,13 +371,13 @@ export default function Footer({ settings }: FooterProps) {
           <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <Link
               href="/attribution"
-              style={{ color: "#9CAAC0", textDecoration: "none", transition: "color 0.2s" }}
+              style={{ color: "var(--muted)", textDecoration: "none", transition: "color 0.2s" }}
               className="hover-gold"
             >
               Photography Credits &amp; Licensing
             </Link>
             <span>•</span>
-            <span style={{ color: "#D5AC42" }}>Connecting Business with Technology</span>
+            <span style={{ color: "var(--gold)" }}>Connecting Business with Technology</span>
             <span>•</span>
             <span>Deira, Dubai, UAE</span>
           </div>

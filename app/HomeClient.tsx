@@ -36,8 +36,8 @@ export default function HomeClient({
     <div className="pkit-root">
       <style>{`
         .pkit-root {
-          background: #071326;
-          color: #F4F0E8;
+          background: var(--bg);
+          color: var(--text);
           font-family: 'Inter', system-ui, sans-serif;
           min-height: 100vh;
           position: relative;
@@ -56,7 +56,7 @@ export default function HomeClient({
           box-shadow: 0 0 30px rgba(213, 172, 66, 0.2);
         }
         .border-gold-hairline {
-          border: 1px solid rgba(213, 172, 66, 0.2);
+          border: 1px solid var(--border-gold);
         }
       `}</style>
 
@@ -84,7 +84,7 @@ export default function HomeClient({
           }}
         >
           <Image
-            src="/images/dubai/burj-khalifa.png"
+            src="/images/dubai/burj-khalifa.webp"
             alt="Burj Khalifa and Downtown Dubai architectural skyline at night"
             fill
             priority
@@ -104,7 +104,7 @@ export default function HomeClient({
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, rgba(7, 19, 38, 0.62) 0%, rgba(7, 19, 38, 0.28) 32%, rgba(7, 19, 38, 0.66) 70%, #071326 100%)",
+                "linear-gradient(180deg, rgba(7, 19, 38, 0.62) 0%, rgba(7, 19, 38, 0.28) 32%, rgba(7, 19, 38, 0.72) 75%, #071326 100%)",
             }}
           />
 
@@ -200,13 +200,13 @@ export default function HomeClient({
             <h1
               className="font-serif"
               style={{
-                fontSize: "clamp(26px, 6.5vw, 54px)",
+                fontSize: "clamp(28px, 4.2vw, 52px)",
                 fontWeight: 700,
                 lineHeight: 1.14,
                 letterSpacing: "-0.015em",
                 color: "#F4F0E8",
                 textTransform: "uppercase",
-                margin: "0 0 18px",
+                margin: "0 0 16px",
                 maxWidth: 820,
               }}
             >
@@ -216,6 +216,7 @@ export default function HomeClient({
                 style={{
                   fontStyle: "italic",
                   fontWeight: 400,
+                  fontSize: "clamp(28px, 4.2vw, 52px)",
                   background: "linear-gradient(135deg, #D5AC42 0%, #EBD68C 50%, #D5AC42 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
@@ -233,11 +234,11 @@ export default function HomeClient({
             <p
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: "clamp(14px, 2.5vw, 16px)",
-                lineHeight: 1.7,
-                color: "#9CAAC0",
+                fontSize: "clamp(13.5px, 1.1vw, 15px)",
+                lineHeight: 1.65,
+                color: "rgba(244, 240, 232, 0.85)",
                 maxWidth: 620,
-                margin: "0 auto 36px",
+                margin: "0 auto 32px",
                 fontWeight: 400,
               }}
             >
@@ -258,12 +259,24 @@ export default function HomeClient({
             >
               <Link
                 href="/services"
-                className="btn-gold-outline"
                 style={{
                   padding: "12px 28px",
                   fontSize: 12,
                   letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  fontWeight: 600,
+                  borderRadius: 9999,
+                  border: "1px solid rgba(213, 172, 66, 0.4)",
+                  background: "rgba(16, 30, 54, 0.65)",
+                  color: "#F4F0E8",
+                  textDecoration: "none",
+                  backdropFilter: "blur(12px)",
+                  transition: "all 0.25s ease",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
+                className="hover:border-[#D5AC42] hover:bg-[#D5AC42]/20"
               >
                 <span>Explore Capabilities</span>
               </Link>
@@ -376,7 +389,7 @@ export default function HomeClient({
         style={{
           padding: "120px 24px",
           position: "relative",
-          background: "linear-gradient(180deg, #071326 0%, #0A1730 50%, #071326 100%)",
+          background: "var(--bg)",
         }}
       >
         {/* Geometric Background Lattice */}
@@ -385,7 +398,7 @@ export default function HomeClient({
           style={{
             position: "absolute",
             inset: 0,
-            opacity: 0.12,
+            opacity: 0.08,
             pointerEvents: "none",
           }}
         />
@@ -410,7 +423,7 @@ export default function HomeClient({
                     fontWeight: 600,
                     letterSpacing: "0.26em",
                     textTransform: "uppercase",
-                    color: "#D5AC42",
+                    color: "var(--gold)",
                   }}
                 >
                   OUR CAPABILITIES
@@ -423,10 +436,10 @@ export default function HomeClient({
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
                   letterSpacing: "-0.01em",
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textTransform: "uppercase",
                   margin: 0,
                 }}
@@ -438,10 +451,10 @@ export default function HomeClient({
             <Reveal delay={200}>
               <p
                 style={{
-                  fontSize: 16,
-                  color: "#9CAAC0",
-                  lineHeight: 1.7,
-                  marginTop: 18,
+                  fontSize: 14.5,
+                  color: "var(--muted)",
+                  lineHeight: 1.65,
+                  marginTop: 16,
                 }}
               >
                 We do not deploy generic software. Every platform is designed, tested, and shipped by senior architects to eliminate technical debt and accelerate commercial scale.
@@ -471,7 +484,7 @@ export default function HomeClient({
                 {/* Background Image: Museum of the Future */}
                 <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
                   <Image
-                    src="/images/dubai/museum-of-the-future.png"
+                    src="/images/dubai/museum-of-the-future.webp"
                     alt="Museum of the Future calligraphy architecture"
                     fill
                     sizes="(max-width: 1200px) 100vw, 1200px"
@@ -537,7 +550,7 @@ export default function HomeClient({
                   <h3
                     className="font-serif"
                     style={{
-                      fontSize: "clamp(26px, 3.2vw, 38px)",
+                      fontSize: "clamp(20px, 2vw, 24px)",
                       fontWeight: 700,
                       color: "#F4F0E8",
                       marginBottom: 14,
@@ -546,7 +559,7 @@ export default function HomeClient({
                     AI Solutions & Autonomous Workflows
                   </h3>
 
-                  <p style={{ color: "#9CAAC0", fontSize: 15.5, lineHeight: 1.65, marginBottom: 24, maxWidth: 650 }}>
+                  <p style={{ color: "#9CAAC0", fontSize: 14.5, lineHeight: 1.65, marginBottom: 24, maxWidth: 650 }}>
                     Enterprise machine learning pipelines, autonomous agent swarms, natural language models, and predictive analytics platforms custom-architected for resilient enterprise operational environments.
                   </p>
 
@@ -675,7 +688,7 @@ export default function HomeClient({
 
                     <h3
                       className="font-serif"
-                      style={{ fontSize: 26, fontWeight: 700, color: "#F4F0E8", marginBottom: 12 }}
+                      style={{ fontSize: 22, fontWeight: 700, color: "#F4F0E8", marginBottom: 12 }}
                     >
                       Custom Software Development
                     </h3>
@@ -743,8 +756,8 @@ export default function HomeClient({
                 >
                   <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
                     <Image
-                      src="/images/dubai/dubai-frame-sunset.png"
-                      alt="Dubai Frame architectural sunset skyline"
+                      src="/images/dubai/dubai-skyscrapers-night.webp"
+                      alt="Dubai modern corporate skyscraper skyline at night"
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       style={{
@@ -798,7 +811,7 @@ export default function HomeClient({
 
                     <h3
                       className="font-serif"
-                      style={{ fontSize: 26, fontWeight: 700, color: "#F4F0E8", marginBottom: 12 }}
+                      style={{ fontSize: 22, fontWeight: 700, color: "#F4F0E8", marginBottom: 12 }}
                     >
                       IT Consultancy & Architecture Audits
                     </h3>
@@ -867,7 +880,7 @@ export default function HomeClient({
               >
                 <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
                   <Image
-                    src="/images/dubai/dubai-marina.jpg"
+                    src="/images/dubai/dubai-marina-highres.webp"
                     alt="Dubai Marina illuminated skyline"
                     fill
                     sizes="(max-width: 1200px) 100vw, 1200px"
@@ -923,12 +936,12 @@ export default function HomeClient({
 
                   <h3
                     className="font-serif"
-                    style={{ fontSize: "clamp(26px, 3.2vw, 36px)", fontWeight: 700, color: "#F4F0E8", marginBottom: 14 }}
+                    style={{ fontSize: "clamp(20px, 2vw, 24px)", fontWeight: 700, color: "#F4F0E8", marginBottom: 14 }}
                   >
                     Mobile Application Development
                   </h3>
 
-                  <p style={{ color: "#9CAAC0", fontSize: 15.5, lineHeight: 1.65, marginBottom: 24, maxWidth: 650 }}>
+                  <p style={{ color: "#9CAAC0", fontSize: 14.5, lineHeight: 1.65, marginBottom: 24, maxWidth: 650 }}>
                     High-performance native iOS and Android applications built for enterprise security, fluid micro-interactions, biometrics, offline sync, and real-time push architecture.
                   </p>
 
@@ -983,9 +996,9 @@ export default function HomeClient({
         style={{
           padding: "120px 24px",
           position: "relative",
-          background: "#071326",
-          borderTop: "1px solid rgba(213, 172, 66, 0.18)",
-          borderBottom: "1px solid rgba(213, 172, 66, 0.18)",
+          background: "var(--surface-2)",
+          borderTop: "1px solid var(--border-gold)",
+          borderBottom: "1px solid var(--border-gold)",
         }}
       >
         <div className="max-wrap" style={{ position: "relative", zIndex: 10 }}>
@@ -1093,11 +1106,11 @@ export default function HomeClient({
                 <h2
                   className="font-serif"
                   style={{
-                    fontSize: "clamp(26px, 3.2vw, 38px)",
+                    fontSize: "clamp(22px, 2.5vw, 32px)",
                     fontWeight: 700,
                     lineHeight: 1.15,
                     letterSpacing: "-0.01em",
-                    color: "#F4F0E8",
+                    color: "var(--text)",
                     textTransform: "uppercase",
                     margin: "0 0 24px",
                   }}
@@ -1119,10 +1132,10 @@ export default function HomeClient({
               </Reveal>
 
               <Reveal delay={200}>
-                <p style={{ color: "#9CAAC0", fontSize: 16, lineHeight: 1.75, marginBottom: 28 }}>
+                <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.75, marginBottom: 28 }}>
                   Founded at the intersection of international engineering discipline and Middle Eastern commercial velocity, PK IT Consultants connects complex business strategy with reliable, scalable digital execution.
                 </p>
-                <p style={{ color: "#9CAAC0", fontSize: 15.5, lineHeight: 1.7, marginBottom: 32 }}>
+                <p style={{ color: "var(--muted)", fontSize: 15.5, lineHeight: 1.7, marginBottom: 32 }}>
                   We operate on an uncompromising delivery standard: 100% senior architects on every engagement, direct executive visibility, and robust software architectures constructed to scale without refactoring.
                 </p>
               </Reveal>
@@ -1134,9 +1147,9 @@ export default function HomeClient({
                     position: "relative",
                     padding: "24px 28px",
                     borderRadius: 12,
-                    background: "rgba(16, 30, 54, 0.6)",
-                    border: "1px solid rgba(213, 172, 66, 0.28)",
-                    borderLeft: "4px solid #D5AC42",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border-gold)",
+                    borderLeft: "4px solid var(--gold)",
                     marginBottom: 32,
                   }}
                 >
@@ -1145,7 +1158,7 @@ export default function HomeClient({
                     style={{
                       fontSize: 18.5,
                       lineHeight: 1.6,
-                      color: "#F4F0E8",
+                      color: "var(--text)",
                       fontStyle: "italic",
                       margin: "0 0 16px",
                     }}
@@ -1158,7 +1171,7 @@ export default function HomeClient({
                         fontFamily: "'Inter', sans-serif",
                         fontSize: 13,
                         fontWeight: 700,
-                        color: "#EBD68C",
+                        color: "var(--gold)",
                         display: "block",
                       }}
                     >
@@ -1168,7 +1181,7 @@ export default function HomeClient({
                       style={{
                         fontFamily: "'Inter', sans-serif",
                         fontSize: 11,
-                        color: "#9CAAC0",
+                        color: "var(--muted)",
                         letterSpacing: "0.06em",
                       }}
                     >
@@ -1209,7 +1222,7 @@ export default function HomeClient({
         style={{
           padding: "100px 24px",
           position: "relative",
-          background: "linear-gradient(180deg, #071326 0%, #0A1730 100%)",
+          background: "var(--bg)",
         }}
       >
         <div className="max-wrap" style={{ position: "relative", zIndex: 10 }}>
@@ -1222,7 +1235,7 @@ export default function HomeClient({
                   fontWeight: 600,
                   letterSpacing: "0.26em",
                   textTransform: "uppercase",
-                  color: "#D5AC42",
+                  color: "var(--gold)",
                   display: "block",
                   marginBottom: 12,
                 }}
@@ -1234,9 +1247,9 @@ export default function HomeClient({
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textTransform: "uppercase",
                   margin: 0,
                 }}
@@ -1286,8 +1299,8 @@ export default function HomeClient({
                     style={{
                       padding: "32px 28px",
                       borderRadius: 14,
-                      background: "rgba(16, 30, 54, 0.6)",
-                      border: "1px solid rgba(213, 172, 66, 0.2)",
+                      background: "var(--surface)",
+                      border: "1px solid var(--border-gold)",
                       display: "flex",
                       flexDirection: "column",
                       height: "100%",
@@ -1301,11 +1314,11 @@ export default function HomeClient({
                         height: 40,
                         borderRadius: 10,
                         background: "rgba(213, 172, 66, 0.12)",
-                        border: "1px solid rgba(213, 172, 66, 0.3)",
+                        border: "1px solid var(--border-gold)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        color: "#D5AC42",
+                        color: "var(--gold)",
                         marginBottom: 20,
                       }}
                     >
@@ -1315,9 +1328,9 @@ export default function HomeClient({
                     <h3
                       className="font-serif"
                       style={{
-                        fontSize: 22,
+                        fontSize: 18.5,
                         fontWeight: 700,
-                        color: "#F4F0E8",
+                        color: "var(--text)",
                         marginBottom: 12,
                       }}
                     >
@@ -1338,7 +1351,7 @@ export default function HomeClient({
                       >
                         THE BOTTLENECK:
                       </span>
-                      <p style={{ color: "#9CAAC0", fontSize: 13.5, lineHeight: 1.5, margin: 0 }}>
+                      <p style={{ color: "var(--muted)", fontSize: 13.5, lineHeight: 1.5, margin: 0 }}>
                         {item.problem}
                       </p>
                     </div>
@@ -1350,14 +1363,14 @@ export default function HomeClient({
                           fontWeight: 700,
                           letterSpacing: "0.15em",
                           textTransform: "uppercase",
-                          color: "#D5AC42",
+                          color: "var(--gold)",
                           display: "block",
                           marginBottom: 4,
                         }}
                       >
                         PK IT ARCHITECTURE:
                       </span>
-                      <p style={{ color: "#F4F0E8", fontSize: 13.5, lineHeight: 1.5, margin: 0 }}>
+                      <p style={{ color: "var(--text)", fontSize: 13.5, lineHeight: 1.5, margin: 0 }}>
                         {item.solution}
                       </p>
                     </div>
@@ -1381,7 +1394,7 @@ export default function HomeClient({
       >
         <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <Image
-            src="/images/dubai/palm-jumeirah.png"
+            src="/images/dubai/palm-jumeirah.webp"
             alt="Aerial view of the Palm Jumeirah in Dubai"
             fill
             sizes="100vw"
@@ -1396,7 +1409,7 @@ export default function HomeClient({
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(180deg, #071326 0%, rgba(7, 19, 38, 0.75) 50%, #071326 100%)",
+                "linear-gradient(180deg, var(--bg) 0%, rgba(7, 19, 38, 0.75) 50%, var(--bg) 100%)",
             }}
           />
         </div>
@@ -1411,7 +1424,7 @@ export default function HomeClient({
                   fontWeight: 600,
                   letterSpacing: "0.26em",
                   textTransform: "uppercase",
-                  color: "#D5AC42",
+                  color: "var(--gold)",
                   display: "block",
                   marginBottom: 12,
                 }}
@@ -1423,9 +1436,9 @@ export default function HomeClient({
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textTransform: "uppercase",
                   margin: 0,
                 }}
@@ -1453,8 +1466,8 @@ export default function HomeClient({
                   style={{
                     padding: "28px 24px",
                     borderRadius: 12,
-                    background: "rgba(7, 19, 38, 0.75)",
-                    border: "1px solid rgba(213, 172, 66, 0.3)",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border-gold)",
                     backdropFilter: "blur(14px)",
                   }}
                 >
@@ -1463,7 +1476,7 @@ export default function HomeClient({
                       fontFamily: "'Cormorant Garamond', Georgia, serif",
                       fontSize: 22,
                       fontWeight: 700,
-                      color: "#D5AC42",
+                      color: "var(--gold)",
                       display: "block",
                       marginBottom: 10,
                     }}
@@ -1472,11 +1485,11 @@ export default function HomeClient({
                   </span>
                   <h3
                     className="font-serif"
-                    style={{ fontSize: 20, fontWeight: 700, color: "#F4F0E8", marginBottom: 10 }}
+                    style={{ fontSize: 18, fontWeight: 700, color: "var(--text)", marginBottom: 10 }}
                   >
                     {pillar.title}
                   </h3>
-                  <p style={{ color: "#9CAAC0", fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ color: "var(--muted)", fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>
                     {pillar.desc}
                   </p>
                 </div>
@@ -1493,8 +1506,8 @@ export default function HomeClient({
         style={{
           padding: "100px 24px",
           position: "relative",
-          background: "#071326",
-          borderTop: "1px solid rgba(213, 172, 66, 0.18)",
+          background: "var(--surface-2)",
+          borderTop: "1px solid var(--border-gold)",
         }}
       >
         <div className="max-wrap" style={{ position: "relative", zIndex: 10 }}>
@@ -1507,7 +1520,7 @@ export default function HomeClient({
                   fontWeight: 600,
                   letterSpacing: "0.26em",
                   textTransform: "uppercase",
-                  color: "#D5AC42",
+                  color: "var(--gold)",
                   display: "block",
                   marginBottom: 12,
                 }}
@@ -1519,9 +1532,9 @@ export default function HomeClient({
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textTransform: "uppercase",
                   margin: 0,
                 }}
@@ -1552,8 +1565,8 @@ export default function HomeClient({
                   style={{
                     padding: "24px 20px",
                     borderRadius: 12,
-                    background: "rgba(16, 30, 54, 0.45)",
-                    border: "1px solid rgba(213, 172, 66, 0.2)",
+                    background: "var(--surface)",
+                    border: "1px solid var(--border-gold)",
                     display: "flex",
                     gap: 16,
                   }}
@@ -1563,7 +1576,7 @@ export default function HomeClient({
                       fontFamily: "'Cormorant Garamond', Georgia, serif",
                       fontSize: 24,
                       fontWeight: 700,
-                      color: "#D5AC42",
+                      color: "var(--gold)",
                       lineHeight: 1,
                     }}
                   >
@@ -1572,11 +1585,11 @@ export default function HomeClient({
                   <div>
                     <h4
                       className="font-serif"
-                      style={{ fontSize: 17, fontWeight: 700, color: "#F4F0E8", marginBottom: 6 }}
+                      style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}
                     >
                       {stage.name}
                     </h4>
-                    <p style={{ color: "#9CAAC0", fontSize: 13, lineHeight: 1.5, margin: 0 }}>
+                    <p style={{ color: "var(--muted)", fontSize: 13, lineHeight: 1.5, margin: 0 }}>
                       {stage.detail}
                     </p>
                   </div>
@@ -1594,8 +1607,8 @@ export default function HomeClient({
         style={{
           padding: "100px 24px",
           position: "relative",
-          background: "linear-gradient(180deg, #071326 0%, #0A1730 100%)",
-          borderTop: "1px solid rgba(213, 172, 66, 0.18)",
+          background: "var(--bg)",
+          borderTop: "1px solid var(--border-gold)",
         }}
       >
         <div className="max-wrap" style={{ maxWidth: 860, margin: "0 auto", position: "relative", zIndex: 10 }}>
@@ -1608,7 +1621,7 @@ export default function HomeClient({
                   fontWeight: 600,
                   letterSpacing: "0.26em",
                   textTransform: "uppercase",
-                  color: "#D5AC42",
+                  color: "var(--gold)",
                   display: "block",
                   marginBottom: 12,
                 }}
@@ -1620,9 +1633,9 @@ export default function HomeClient({
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textTransform: "uppercase",
                   margin: 0,
                 }}
@@ -1651,14 +1664,14 @@ export default function HomeClient({
       >
         <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
           <Image
-            src="/images/dubai/burj-khalifa.png"
-            alt="Burj Khalifa Dubai evening skyline"
+            src="/images/dubai/dubai-sheikh-zayed-night.webp"
+            alt="Sheikh Zayed Road and Dubai architectural skyline illuminated at night"
             fill
             sizes="100vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center 20%",
-              filter: "brightness(0.3) contrast(1.2)",
+              objectPosition: "center 30%",
+              filter: "brightness(0.32) contrast(1.15)",
             }}
           />
           <div
@@ -1706,7 +1719,7 @@ export default function HomeClient({
             <h2
               className="font-serif"
               style={{
-                fontSize: "clamp(28px, 3.6vw, 42px)",
+                fontSize: "clamp(24px, 2.8vw, 34px)",
                 fontWeight: 700,
                 lineHeight: 1.15,
                 color: "#F4F0E8",
@@ -1720,6 +1733,7 @@ export default function HomeClient({
                 style={{
                   fontStyle: "italic",
                   fontWeight: 400,
+                  fontSize: "clamp(24px, 2.6vw, 32px)",
                   background: "linear-gradient(135deg, #D5AC42 0%, #EBD68C 50%, #D5AC42 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",

@@ -29,7 +29,7 @@ export default async function About() {
   };
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#071326", color: "#F4F0E8" }}>
+    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)" }}>
       {/* Geometric Islamic Background Lattice */}
       <div
         className="bg-islamic-pattern"
@@ -149,13 +149,13 @@ export default async function About() {
                 <h1
                   className="font-serif"
                   style={{
-                    fontSize: "clamp(28px, 3.8vw, 44px)",
+                    fontSize: "clamp(24px, 3.2vw, 36px)",
                     fontWeight: 700,
                     lineHeight: 1.15,
                     letterSpacing: "-0.01em",
                     color: "#F4F0E8",
                     textTransform: "uppercase",
-                    margin: "0 0 24px",
+                    margin: "0 0 20px",
                   }}
                 >
                   BORN IN DUBAI.
@@ -254,10 +254,10 @@ export default async function About() {
             <div
               style={{
                 borderRadius: 20,
-                border: "1px solid rgba(213, 172, 66, 0.28)",
-                background: "linear-gradient(135deg, #101E36 0%, #071326 100%)",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface)",
                 padding: "48px 36px",
-                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.5)",
+                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               }}
             >
               <div
@@ -328,7 +328,7 @@ export default async function About() {
                   </span>
                   <h2
                     className="font-serif"
-                    style={{ fontSize: "clamp(24px, 3vw, 34px)", fontWeight: 700, color: "#F4F0E8", marginBottom: 16 }}
+                    style={{ fontSize: "clamp(21px, 2.4vw, 28px)", fontWeight: 700, color: "#F4F0E8", marginBottom: 16 }}
                   >
                     Engineering Vision Backed by Hands-On Delivery
                   </h2>
@@ -367,7 +367,7 @@ export default async function About() {
               <h2
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(26px, 3.2vw, 38px)",
+                  fontSize: "clamp(22px, 2.5vw, 32px)",
                   fontWeight: 700,
                   color: "#F4F0E8",
                   textTransform: "uppercase",

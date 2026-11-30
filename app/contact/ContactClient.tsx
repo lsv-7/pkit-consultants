@@ -145,11 +145,11 @@ function ContactFormSection({ companyInfo }: { companyInfo: ContactClientProps["
     <Reveal>
       <div
         style={{
-          background: "linear-gradient(135deg, #101E36 0%, #071326 100%)",
-          border: "1px solid rgba(213, 172, 66, 0.3)",
+          background: "var(--surface)",
+          border: "1px solid var(--border-gold)",
           borderRadius: 18,
           padding: "40px 32px",
-          boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
+          boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
         }}
       >
         <span
@@ -316,7 +316,7 @@ export default function ContactClient({ companyInfo }: ContactClientProps) {
   const { theme } = useTheme();
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#071326", color: "#F4F0E8" }}>
+    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)" }}>
       {/* Background patterns */}
       <div
         className="bg-islamic-pattern"
@@ -341,7 +341,7 @@ export default function ContactClient({ companyInfo }: ContactClientProps) {
                   fontWeight: 600,
                   letterSpacing: "0.26em",
                   textTransform: "uppercase",
-                  color: "#D5AC42",
+                  color: "var(--gold)",
                 }}
               >
                 DUBAI CONCIERGE CONSULTATION
@@ -355,7 +355,7 @@ export default function ContactClient({ companyInfo }: ContactClientProps) {
               style={{
                 fontSize: "clamp(34px, 4.8vw, 56px)",
                 fontWeight: 700,
-                color: "#F4F0E8",
+                color: "var(--text)",
                 textTransform: "uppercase",
                 margin: "0 0 18px",
                 lineHeight: 1.15,
@@ -365,7 +365,7 @@ export default function ContactClient({ companyInfo }: ContactClientProps) {
             </h1>
           </Reveal>
           <Reveal delay={200}>
-            <p style={{ color: "#9CAAC0", fontSize: 16, lineHeight: 1.7, maxWidth: 660, margin: "0 auto" }}>
+            <p style={{ color: "var(--muted)", fontSize: 16, lineHeight: 1.7, maxWidth: 660, margin: "0 auto" }}>
               Discuss your project specifications, AI integrations, or software modernization roadmap with our senior architects in Dubai.
             </p>
           </Reveal>
@@ -385,14 +385,14 @@ export default function ContactClient({ companyInfo }: ContactClientProps) {
             <Reveal>
               <div
                 style={{
-                  background: "linear-gradient(135deg, #101E36 0%, #071326 100%)",
-                  border: "1px solid rgba(213, 172, 66, 0.28)",
+                  background: "var(--surface)",
+                  border: "1px solid var(--border-gold)",
                   borderRadius: 18,
                   padding: 36,
                   display: "grid",
                   gridTemplateColumns: "1fr",
                   gap: 24,
-                  boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
+                  boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
                 }}
                 className="contact-info-grid"
               >

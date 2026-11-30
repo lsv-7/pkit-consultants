@@ -5,6 +5,7 @@
   --bg: #071326;               /* Midnight Navy */
   --surface: #0A1730;          /* Deep Navy */
   --surface-2: #101E36;        /* Elevated Surface */
+  --surface-card: rgba(16, 30, 54, 0.75);
   --border: #1E2D48;           /* Modern subtle charcoal border */
   --border-gold: rgba(213, 172, 66, 0.22); /* Hairline Gold Border */
   --border-gold-subtle: rgba(213, 172, 66, 0.12);
@@ -32,33 +33,34 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #F8FAFC;               /* Crisp light background */
+  --bg: #FAF8F5;               /* Warm luxury ivory background */
   --surface: #FFFFFF;          /* Pure white surface */
-  --surface-2: #F1F5F9;        /* Slate 100 */
-  --border: #CBD5E1;           /* Slate 300 */
-  --border-gold: rgba(180, 133, 40, 0.25);
-  --border-gold-subtle: rgba(180, 133, 40, 0.12);
-  --border-soft: #E2E8F0;      /* Slate 200 */
+  --surface-2: #F2EFEB;        /* Soft warm ivory 2 */
+  --surface-card: rgba(255, 255, 255, 0.94);
+  --border: #E5E0D8;           /* Subtle warm grey border */
+  --border-gold: rgba(184, 142, 40, 0.28);
+  --border-gold-subtle: rgba(184, 142, 40, 0.14);
+  --border-soft: #EDE8E1;
   --blue: #2563EB;             /* Electric blue */
   --blue-soft: rgba(37, 99, 235, 0.08); /* Subtle highlight */
   --blue-hover: #1D4ED8;       /* Darker hover blue */
   --cyan: #2563EB;             /* Contrast blue */
-  --text: #071326;             /* Deep navy typography */
+  --text: #071326;             /* Deep navy typography with maximum contrast */
   --text-ivory: #071326;
-  --muted: #475569;            /* Slate 600 description text */
-  --muted-2: #94A3B8;          /* Slate 400 subtle text */
-  --logo-dark-blue: #E2E8F0;
-  --gold: #B48528;             /* Rich gold for light mode */
-  --gold-champagne: #C89B3C;
-  --gold-soft: rgba(180, 133, 40, 0.1);
-  --gold-glow: rgba(180, 133, 40, 0.2);
+  --muted: #4B5565;            /* High-contrast warm slate description text */
+  --muted-2: #788596;          /* Slate subtle text */
+  --logo-dark-blue: #E5E0D8;
+  --gold: #B88E28;             /* Rich warm Dubai gold with strong contrast */
+  --gold-champagne: #C9A038;
+  --gold-soft: rgba(184, 142, 40, 0.12);
+  --gold-glow: rgba(184, 142, 40, 0.2);
   --success: #10B981;
   --warning: #F59E0B;
   --error: #EF4444;
-  --shadow-premium: 0 4px 20px -2px rgba(10, 37, 64, 0.08);
-  --nav-bg-idle: rgba(255, 255, 255, 0.7);
-  --nav-bg-scroll: rgba(255, 255, 255, 0.95);
-  --nav-border-scroll: rgba(180, 133, 40, 0.18);
+  --shadow-premium: 0 8px 30px -4px rgba(10, 23, 48, 0.08);
+  --nav-bg-idle: rgba(250, 248, 245, 0.85);
+  --nav-bg-scroll: rgba(250, 248, 245, 0.96);
+  --nav-border-scroll: rgba(184, 142, 40, 0.22);
 }
 
 /* Global color property transitions for theme changes */
@@ -178,8 +180,8 @@ body {
 }
 
 .btn-gold-outline {
-  border: 1px solid rgba(213, 172, 66, 0.4);
-  color: #F4F0E8 !important;
+  border: 1px solid var(--border-gold);
+  color: var(--text) !important;
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -190,16 +192,16 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: rgba(10, 23, 48, 0.45);
+  background: var(--surface-2);
   backdrop-filter: blur(10px);
   transition: all 0.25s ease;
   white-space: nowrap;
 }
 
 .btn-gold-outline:hover {
-  border-color: #D5AC42;
-  background: rgba(213, 172, 66, 0.12);
-  color: #FFFFFF !important;
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--text) !important;
   transform: translateY(-1px);
 }
 
@@ -226,7 +228,7 @@ body {
 }
 
 .btn-secondary {
-  border: 1px solid rgba(213, 172, 66, 0.35);
+  border: 1px solid var(--border-gold);
   color: var(--text);
   font-weight: 500;
   font-size: 13px;
@@ -235,7 +237,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(10, 23, 48, 0.3);
+  background: var(--surface);
   backdrop-filter: blur(8px);
   transition: all 0.25s ease;
   white-space: nowrap;
@@ -243,8 +245,8 @@ body {
 
 .btn-secondary:hover {
   border-color: var(--gold);
-  background: rgba(213, 172, 66, 0.1);
-  color: #FFFFFF;
+  background: var(--gold-soft);
+  color: var(--text);
 }
 
 /* ─── Cards ──────────────────────────────────────────────────────────── */

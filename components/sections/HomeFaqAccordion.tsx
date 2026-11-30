@@ -30,7 +30,7 @@ export default function HomeFaqAccordion({ faqs }: HomeFaqAccordionProps) {
             <div
               style={{
                 background: "var(--surface)",
-                border: `1px solid ${isOpen ? "var(--blue)" : "var(--border-soft)"}`,
+                border: `1px solid ${isOpen ? "var(--gold)" : "var(--border-gold)"}`,
                 borderRadius: 12,
                 overflow: "hidden",
                 transition: "border-color 0.25s ease",
@@ -60,7 +60,7 @@ export default function HomeFaqAccordion({ faqs }: HomeFaqAccordionProps) {
                   style={{
                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                     transition: "transform 0.25s ease",
-                    color: isOpen ? "var(--blue)" : "var(--muted)",
+                    color: isOpen ? "var(--gold)" : "var(--muted)",
                     flexShrink: 0,
                     marginLeft: 16,
                   }}
@@ -73,7 +73,7 @@ export default function HomeFaqAccordion({ faqs }: HomeFaqAccordionProps) {
                     color: "var(--muted)",
                     fontSize: 14.5,
                     lineHeight: 1.65,
-                    borderTop: "1px solid var(--border-soft)",
+                    borderTop: "1px solid var(--border-gold)",
                     paddingTop: 16,
                   }}
                 >

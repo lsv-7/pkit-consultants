@@ -59,7 +59,7 @@ export default async function Industries() {
   };
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#071326", color: "#F4F0E8" }}>
+    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)" }}>
       {/* Geometric Islamic Background Pattern */}
       <div
         className="bg-islamic-pattern"
@@ -97,11 +97,11 @@ export default async function Industries() {
             <h1
               className="font-serif"
               style={{
-                fontSize: "clamp(28px, 3.8vw, 46px)",
+                fontSize: "clamp(24px, 3.2vw, 36px)",
                 fontWeight: 700,
                 color: "#F4F0E8",
                 textTransform: "uppercase",
-                margin: "0 0 20px",
+                margin: "0 0 16px",
                 lineHeight: 1.15,
               }}
             >
@@ -110,7 +110,7 @@ export default async function Industries() {
           </Reveal>
 
           <Reveal delay={200}>
-            <p style={{ color: "#9CAAC0", fontSize: 16, lineHeight: 1.7, maxWidth: 680, margin: "0 auto" }}>
+            <p style={{ color: "#9CAAC0", fontSize: 14.5, lineHeight: 1.65, maxWidth: 680, margin: "0 auto" }}>
               We build customized, secure digital infrastructures engineered around the specific operational workflows, performance demands, and data privacy requirements of your sector.
             </p>
           </Reveal>
@@ -255,13 +255,13 @@ export default async function Industries() {
         {/* Bottom CTA Block */}
         <div
           style={{
-            background: "linear-gradient(135deg, #101E36 0%, #071326 100%)",
-            border: "1px solid rgba(213, 172, 66, 0.3)",
+            background: "var(--surface)",
+            border: "1px solid var(--border-gold)",
             borderRadius: 20,
             padding: "56px 40px",
             textAlign: "center",
             position: "relative",
-            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
+            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
           }}
         >
           <Reveal>

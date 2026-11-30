@@ -169,17 +169,17 @@ export default function Chatbot() {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open PK IT AI Assistant"
-            className="group relative flex items-center gap-2.5 bg-[#08111F] hover:bg-[#0A2540] text-white px-4 py-3 rounded-full border border-[#2563EB]/50 shadow-2xl shadow-blue-900/40 hover:shadow-blue-600/30 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+            className="group relative flex items-center gap-2.5 bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--text)] px-4 py-3 rounded-full border border-[var(--border-gold)] shadow-2xl shadow-black/40 hover:shadow-gold/20 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[var(--gold)] backdrop-blur-md"
           >
             {/* Pulsing indicator ring */}
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-[#2563EB]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--gold)] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-[var(--gold)]"></span>
             </span>
 
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-[#C89B3C]" />
-              <span className="text-xs font-bold tracking-wide font-display">Ask PK IT AI</span>
+              <Sparkles size={16} className="text-[var(--gold)]" />
+              <span className="text-xs font-semibold tracking-wide font-display">Ask PK IT AI</span>
             </div>
           </button>
         )}
@@ -191,24 +191,24 @@ export default function Chatbot() {
           role="dialog"
           aria-label="PK IT AI Assistant"
           aria-modal="true"
-          className="fixed bottom-5 right-5 z-50 w-[92vw] sm:w-[410px] h-[580px] max-h-[85vh] bg-[#08111F] border border-[#1E293B] shadow-2xl shadow-black/80 rounded-2xl flex flex-col overflow-hidden font-sans backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-200"
+          className="fixed bottom-5 right-5 z-50 w-[92vw] sm:w-[410px] h-[580px] max-h-[85vh] bg-[var(--surface)] border border-[var(--border-gold)] shadow-2xl shadow-black/60 rounded-2xl flex flex-col overflow-hidden font-sans backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-200"
         >
           {/* Header */}
-          <div className="bg-[#0A2540] px-4 py-3.5 border-b border-[#1E293B] flex items-center justify-between text-white select-none">
+          <div className="bg-[var(--surface-2)] px-4 py-3.5 border-b border-[var(--border-gold)] flex items-center justify-between text-[var(--text)] select-none">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+              <div className="w-8 h-8 rounded-lg bg-[var(--gold)] flex items-center justify-center text-[#071326] shadow-md shadow-gold/20">
                 <Bot size={18} />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-xs font-bold text-slate-100 font-display tracking-tight">
+                  <h3 className="text-xs font-bold text-[var(--text)] font-display tracking-tight">
                     PK IT AI Assistant
                   </h3>
-                  <span className="text-[9px] font-semibold bg-[#2563EB]/20 text-[#38BDF8] border border-[#2563EB]/40 px-1.5 py-0.2 rounded-full">
+                  <span className="text-[9px] font-semibold bg-[var(--gold)]/15 text-[var(--gold)] border border-[var(--border-gold)] px-1.5 py-0.2 rounded-full">
                     Online
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400">Enterprise Technology Guide</p>
+                <p className="text-[10px] text-[var(--muted)]">Enterprise Technology Guide</p>
               </div>
             </div>
 
@@ -216,7 +216,7 @@ export default function Chatbot() {
               <button
                 onClick={handleReset}
                 title="Reset conversation"
-                className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                className="text-[var(--muted)] hover:text-[var(--text)] p-1.5 rounded-lg hover:bg-[var(--surface)] transition-colors"
                 aria-label="Reset conversation"
               >
                 <RotateCcw size={14} />
@@ -224,7 +224,7 @@ export default function Chatbot() {
               <button
                 onClick={() => setIsOpen(false)}
                 title="Close chat"
-                className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+                className="text-[var(--muted)] hover:text-[var(--text)] p-1.5 rounded-lg hover:bg-[var(--surface)] transition-colors"
                 aria-label="Close chat"
               >
                 <X size={16} />
@@ -233,14 +233,14 @@ export default function Chatbot() {
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gradient-to-b from-[#08111F] to-[#0B1528] text-xs">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[var(--bg)] text-xs">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex gap-2.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-7 h-7 rounded-full bg-[#0A2540] border border-[#2563EB]/40 flex-shrink-0 flex items-center justify-center text-[#38BDF8] mt-0.5">
+                  <div className="w-7 h-7 rounded-full bg-[var(--surface-2)] border border-[var(--border-gold)] flex-shrink-0 flex items-center justify-center text-[var(--gold)] mt-0.5">
                     <Bot size={13} />
                   </div>
                 )}
@@ -248,17 +248,17 @@ export default function Chatbot() {
                 <div
                   className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-sm ${
                     msg.role === "user"
-                      ? "bg-[#2563EB] text-white rounded-br-none"
+                      ? "bg-[var(--gold)] text-[#071326] font-medium rounded-br-none"
                       : msg.isError
                       ? "bg-rose-950/40 border border-rose-800/60 text-rose-200 rounded-bl-none"
-                      : "bg-[#111C30] border border-[#1E293B] text-slate-200 rounded-bl-none"
+                      : "bg-[var(--surface)] border border-[var(--border-gold)] text-[var(--text)] rounded-bl-none"
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.content}</p>
 
                   {/* Actions / CTA Links */}
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="mt-2.5 pt-2 border-t border-[#1E293B]/70 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 pt-2 border-t border-[var(--border-gold)] flex flex-wrap gap-1.5">
                       {msg.actions.map((act, i) => (
                         <Link
                           key={i}
@@ -268,7 +268,7 @@ export default function Chatbot() {
                               setIsOpen(false);
                             }
                           }}
-                          className="inline-flex items-center gap-1 text-[10.5px] font-semibold bg-[#2563EB]/20 hover:bg-[#2563EB] text-[#60A5FA] hover:text-white border border-[#2563EB]/40 px-2.5 py-1 rounded-lg transition-colors duration-150"
+                          className="inline-flex items-center gap-1 text-[10.5px] font-semibold bg-[var(--surface-2)] hover:bg-[var(--gold)] text-[var(--gold)] hover:text-[#071326] border border-[var(--border-gold)] px-2.5 py-1 rounded-lg transition-colors duration-150"
                         >
                           <span>{act.label}</span>
                           <ArrowRight size={10} />
@@ -279,7 +279,7 @@ export default function Chatbot() {
 
                   <span
                     className={`block text-[9px] mt-1.5 ${
-                      msg.role === "user" ? "text-blue-200 text-right" : "text-slate-500"
+                      msg.role === "user" ? "text-[#071326]/70 text-right" : "text-[var(--muted)]"
                     }`}
                   >
                     {msg.timestamp}
@@ -287,7 +287,7 @@ export default function Chatbot() {
                 </div>
 
                 {msg.role === "user" && (
-                  <div className="w-7 h-7 rounded-full bg-[#1E293B] flex-shrink-0 flex items-center justify-center text-slate-300 mt-0.5">
+                  <div className="w-7 h-7 rounded-full bg-[var(--surface-2)] border border-[var(--border-gold)] flex-shrink-0 flex items-center justify-center text-[var(--text)] mt-0.5">
                     <User size={13} />
                   </div>
                 )}
@@ -296,21 +296,21 @@ export default function Chatbot() {
 
             {/* Loading Indicator */}
             {loading && (
-              <div className="flex gap-2.5 items-center text-slate-400">
-                <div className="w-7 h-7 rounded-full bg-[#0A2540] border border-[#2563EB]/40 flex-shrink-0 flex items-center justify-center text-[#38BDF8]">
+              <div className="flex gap-2.5 items-center text-[var(--muted)]">
+                <div className="w-7 h-7 rounded-full bg-[var(--surface-2)] border border-[var(--border-gold)] flex-shrink-0 flex items-center justify-center text-[var(--gold)]">
                   <Bot size={13} />
                 </div>
-                <div className="bg-[#111C30] border border-[#1E293B] rounded-2xl rounded-bl-none px-3.5 py-2.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce"></span>
+                <div className="bg-[var(--surface)] border border-[var(--border-gold)] rounded-2xl rounded-bl-none px-3.5 py-2.5 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)] animate-bounce"></span>
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce"
+                    className="w-1.5 h-1.5 rounded-full bg-[var(--gold)] animate-bounce"
                     style={{ animationDelay: "150ms" }}
                   ></span>
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce"
+                    className="w-1.5 h-1.5 rounded-full bg-[var(--gold)] animate-bounce"
                     style={{ animationDelay: "300ms" }}
                   ></span>
-                  <span className="text-[10px] text-slate-400 ml-1">Analyzing enquiry...</span>
+                  <span className="text-[10px] text-[var(--muted)] ml-1">Analyzing enquiry...</span>
                 </div>
               </div>
             )}
@@ -333,13 +333,13 @@ export default function Chatbot() {
 
           {/* Quick Prompts (visible if conversation is short) */}
           {messages.length <= 2 && (
-            <div className="px-3 py-2 bg-[#091322] border-t border-[#1E293B]/60 flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-3 py-2 bg-[var(--surface-2)] border-t border-[var(--border-gold)] flex gap-1.5 overflow-x-auto no-scrollbar">
               {SUGGESTED_PROMPTS.map((prompt, idx) => (
                 <button
                   key={idx}
                   onClick={() => sendMessage(prompt)}
                   disabled={loading}
-                  className="text-[10px] whitespace-nowrap bg-[#111C30] hover:bg-[#1A2942] text-slate-300 border border-[#1E293B] px-2.5 py-1 rounded-full transition-colors duration-150 flex-shrink-0 disabled:opacity-50"
+                  className="text-[10px] whitespace-nowrap bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border-gold)] px-2.5 py-1 rounded-full transition-colors duration-150 flex-shrink-0 disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -348,7 +348,7 @@ export default function Chatbot() {
           )}
 
           {/* Input Area */}
-          <div className="p-3 bg-[#0A1628] border-t border-[#1E293B]">
+          <div className="p-3 bg-[var(--surface)] border-t border-[var(--border-gold)]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -365,20 +365,20 @@ export default function Chatbot() {
                 rows={1}
                 maxLength={500}
                 disabled={loading}
-                className="w-full bg-[#08111F] text-slate-100 placeholder-slate-500 text-xs rounded-xl pl-3.5 pr-10 py-2.5 border border-[#1E293B] focus:border-[#2563EB] focus:outline-none resize-none transition-colors"
+                className="w-full bg-[var(--surface-2)] text-[var(--text)] placeholder-[var(--muted)] text-xs rounded-xl pl-3.5 pr-10 py-2.5 border border-[var(--border-gold)] focus:border-[var(--gold)] focus:outline-none resize-none transition-colors"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="absolute right-2 text-white bg-[#2563EB] hover:bg-blue-600 disabled:opacity-40 disabled:hover:bg-[#2563EB] p-1.5 rounded-lg transition-colors flex items-center justify-center"
+                className="absolute right-2 text-[#071326] bg-[var(--gold)] hover:bg-[#EBD68C] disabled:opacity-40 p-1.5 rounded-lg transition-colors flex items-center justify-center font-bold"
               >
                 <Send size={13} />
               </button>
             </form>
 
             {/* Privacy & Transparency Notice */}
-            <div className="flex items-center justify-between text-[9px] text-slate-500 mt-2 px-1 select-none">
+            <div className="flex items-center justify-between text-[9px] text-[var(--muted)] mt-2 px-1 select-none">
               <span className="flex items-center gap-1">
                 <ShieldCheck size={11} className="text-emerald-500" />
                 Interacting with PK IT AI Assistant

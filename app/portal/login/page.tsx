@@ -44,18 +44,18 @@ export default function PortalLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative bg-[#071326] overflow-hidden px-4">
+    <div className="min-h-screen flex items-center justify-center relative bg-[var(--bg)] overflow-hidden px-4">
       {/* Background decoration & geometric pattern */}
-      <div className="bg-islamic-pattern absolute inset-0 opacity-15 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#2563EB]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#D5AC42]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-islamic-pattern absolute inset-0 opacity-10 pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--gold)]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[var(--gold)]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Form Container */}
-      <div className="w-full max-w-md bg-gradient-to-b from-[#101E36] to-[#071326] border border-[#D5AC42]/30 backdrop-blur-md rounded-2xl p-8 relative z-10 shadow-2xl shadow-black/80">
+      <div className="w-full max-w-md bg-[var(--surface)] border border-[var(--border-gold)] backdrop-blur-md rounded-2xl p-8 relative z-10 shadow-2xl shadow-black/40">
         
         {/* Branding header */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-xl border border-[#D5AC42]/30 bg-white overflow-hidden flex items-center justify-center shadow-lg shadow-black/40 mx-auto mb-4">
+          <div className="w-14 h-14 rounded-xl border border-[var(--border-gold)] bg-white overflow-hidden flex items-center justify-center shadow-lg shadow-black/20 mx-auto mb-4">
             <Image
               src="/logo.png"
               alt="PK IT Consultants logo"
@@ -65,13 +65,13 @@ export default function PortalLoginPage() {
               className="w-[140%] h-[140%] max-w-none object-contain"
             />
           </div>
-          <span className="font-sans text-[10px] text-[#D5AC42] font-semibold tracking-[0.24em] uppercase block mb-1">
+          <span className="font-sans text-[10px] text-[var(--gold)] font-semibold tracking-[0.24em] uppercase block mb-1">
             DUBAI ENTERPRISE GATEWAY
           </span>
-          <h2 className="font-serif font-bold text-2xl text-[#F4F0E8] tracking-tight">
+          <h2 className="font-serif font-bold text-2xl text-[var(--text)] tracking-tight">
             Client Portal Access
           </h2>
-          <p className="text-xs text-[#9CAAC0] mt-1.5 leading-relaxed">
+          <p className="text-xs text-[var(--muted)] mt-1.5 leading-relaxed">
             Log in to inspect milestones, access verified documents, and review invoices.
           </p>
         </div>
@@ -87,11 +87,11 @@ export default function PortalLoginPage() {
         <form onSubmit={handleLogin} className="space-y-5">
           {/* Email */}
           <div className="space-y-1.5">
-            <label className="text-[10px] font-bold text-[#9CAAC0] uppercase tracking-wider">
+            <label className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
               Email Address
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[#D5AC42] pointer-events-none">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--gold)] pointer-events-none">
                 <Mail size={16} />
               </span>
               <Input
@@ -100,7 +100,7 @@ export default function PortalLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="pl-10 text-xs bg-[#071326]/70 border-[#D5AC42]/25 text-[#F4F0E8] focus:border-[#D5AC42]"
+                className="pl-10 text-xs bg-[var(--surface-2)] border-[var(--border-gold)] text-[var(--text)] focus:border-[var(--gold)]"
               />
             </div>
           </div>
@@ -108,15 +108,15 @@ export default function PortalLoginPage() {
           {/* Password */}
           <div className="space-y-1.5">
             <div className="flex justify-between items-center">
-              <label className="text-[10px] font-bold text-[#9CAAC0] uppercase tracking-wider">
+              <label className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
                 Password
               </label>
-              <Link href="/portal/forgot-password" className="text-[11px] text-[#D5AC42] hover:underline font-semibold">
+              <Link href="/portal/forgot-password" className="text-[11px] text-[var(--gold)] hover:underline font-semibold">
                 Forgot Password?
               </Link>
             </div>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[#D5AC42] pointer-events-none">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--gold)] pointer-events-none">
                 <Key size={16} />
               </span>
               <Input
@@ -125,12 +125,12 @@ export default function PortalLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="pl-10 pr-10 text-xs bg-[#071326]/70 border-[#D5AC42]/25 text-[#F4F0E8] focus:border-[#D5AC42]"
+                className="pl-10 pr-10 text-xs bg-[var(--surface-2)] border-[var(--border-gold)] text-[var(--text)] focus:border-[var(--gold)]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-[#9CAAC0] hover:text-[#F4F0E8]"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-[var(--muted)] hover:text-[var(--text)]"
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -144,9 +144,9 @@ export default function PortalLoginPage() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded border-[#D5AC42]/30 bg-[#071326]/50 text-[#D5AC42] focus:ring-0 w-3.5 h-3.5"
+                className="rounded border-[var(--border-gold)] bg-[var(--surface-2)] text-[var(--gold)] focus:ring-0 w-3.5 h-3.5"
               />
-              <span className="text-xs text-[#9CAAC0] group-hover:text-[#F4F0E8] transition-colors">
+              <span className="text-xs text-[var(--muted)] group-hover:text-[var(--text)] transition-colors">
                 Remember this device
               </span>
             </label>

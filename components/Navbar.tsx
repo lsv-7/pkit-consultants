@@ -10,7 +10,7 @@ import {
   ArrowRight,
   Sun,
   Moon,
-  Shield,
+  User,
   Phone,
   Mail,
 } from "lucide-react";
@@ -80,38 +80,41 @@ export default function Navbar({ settings }: NavbarProps) {
           position: "sticky",
           top: 0,
           zIndex: 50,
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
           background: scrolled
-            ? "rgba(7, 19, 38, 0.94)"
-            : "rgba(7, 19, 38, 0.86)",
-          borderBottom: "1px solid rgba(213, 172, 66, 0.2)",
+            ? "var(--nav-bg-scroll)"
+            : "var(--nav-bg-idle)",
+          borderBottom: "1px solid var(--border-gold)",
           transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
           boxShadow: scrolled
-            ? "0 10px 30px -10px rgba(0, 0, 0, 0.6)"
-            : "0 2px 10px rgba(0, 0, 0, 0.2)",
+            ? "var(--shadow-premium)"
+            : "none",
         }}
       >
         <div
-          className="max-wrap"
           style={{
+            maxWidth: 1380,
+            width: "100%",
+            margin: "0 auto",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "0 28px",
+            padding: "0 clamp(16px, 2.8vw, 36px)",
             height: scrolled ? 64 : 76,
             transition: "height 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
-          {/* ─── LEFT: Finalized PK IT Consultants Logo + Wordmark ─── */}
+          {/* ─── LEFT: Finalized PK IT Consultants Logo + Wordmark (Clean Horizontal Lockup) ─── */}
           <Link
             href="/"
             aria-label={`${companyInfo.name} — Home`}
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 14,
+              gap: "clamp(8px, 1.2vw, 12px)",
               textDecoration: "none",
+              flexShrink: 0,
             }}
             className="group"
           >
@@ -119,25 +122,25 @@ export default function Navbar({ settings }: NavbarProps) {
             <div
               style={{
                 position: "relative",
-                width: scrolled ? 38 : 42,
-                height: scrolled ? 38 : 42,
-                borderRadius: 8,
+                width: scrolled ? 32 : 36,
+                height: scrolled ? 32 : 36,
+                borderRadius: 7,
                 overflow: "hidden",
-                border: "1px solid rgba(213, 172, 66, 0.28)",
+                border: "1px solid var(--border-gold)",
                 background: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 flexShrink: 0,
-                boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.3)",
+                boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.2)",
                 transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
             >
               <Image
                 src="/logo.png"
                 alt={`${companyInfo.name} logo`}
-                width={56}
-                height={56}
+                width={48}
+                height={48}
                 priority
                 style={{
                   width: "140%",
@@ -148,33 +151,20 @@ export default function Navbar({ settings }: NavbarProps) {
               />
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span
-                style={{
-                  fontFamily: "'Cormorant Garamond', Georgia, serif",
-                  fontSize: 18,
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  color: "#F4F0E8",
-                  lineHeight: 1.15,
-                }}
-              >
-                PK IT CONSULTANTS
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 8.5,
-                  fontWeight: 600,
-                  letterSpacing: "0.24em",
-                  textTransform: "uppercase",
-                  color: "#D5AC42",
-                  marginTop: 2,
-                }}
-              >
-                TECHNOLOGY · CONSULTING · SOLUTIONS
-              </span>
-            </div>
+            <span
+              style={{
+                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontSize: "clamp(15px, 1.6vw, 20.5px)",
+                fontWeight: 700,
+                letterSpacing: "0.05em",
+                color: "var(--text)",
+                lineHeight: 1,
+                whiteSpace: "nowrap",
+                transition: "font-size 0.3s ease, color 0.2s ease",
+              }}
+            >
+              PK IT CONSULTANTS
+            </span>
           </Link>
 
           {/* ─── CENTRE: Navigation Links ─── */}
@@ -182,7 +172,7 @@ export default function Navbar({ settings }: NavbarProps) {
             style={{
               display: "none",
               alignItems: "center",
-              gap: 32,
+              gap: "clamp(18px, 2vw, 28px)",
             }}
             className="nav-desktop"
           >
@@ -197,9 +187,9 @@ export default function Navbar({ settings }: NavbarProps) {
                     fontSize: 12,
                     fontFamily: "'Inter', sans-serif",
                     fontWeight: 500,
-                    letterSpacing: "0.18em",
+                    letterSpacing: "0.16em",
                     textTransform: "uppercase",
-                    color: active ? "#EBD68C" : "#9CAAC0",
+                    color: active ? "var(--gold)" : "var(--muted)",
                     textDecoration: "none",
                     padding: "8px 0",
                   }}
@@ -211,31 +201,33 @@ export default function Navbar({ settings }: NavbarProps) {
             })}
           </nav>
 
-          {/* ─── RIGHT: Theme Toggle + Portal + Book Consultation Pill ─── */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            {/* Client Portal Link */}
+          {/* ─── RIGHT: Compact Client Login + Theme Toggle + Book Consultation Pill ─── */}
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {/* Redesigned Compact Client Login Button */}
             <Link
               href="/portal/login"
               style={{
                 display: "none",
                 alignItems: "center",
                 gap: 6,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontFamily: "'Inter', sans-serif",
+                fontWeight: 500,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#9CAAC0",
+                color: "var(--text)",
                 textDecoration: "none",
-                border: "1px solid rgba(213, 172, 66, 0.22)",
-                padding: "6px 14px",
-                borderRadius: 9999,
-                background: "rgba(16, 30, 54, 0.5)",
+                border: "1px solid var(--border-gold)",
+                padding: "6px 12px",
+                borderRadius: 6,
+                background: "var(--surface-2)",
                 transition: "all 0.2s ease",
+                whiteSpace: "nowrap",
               }}
-              className="portal-link-desktop hover:border-[#D5AC42] hover:text-[#F4F0E8]"
+              className="portal-link-desktop hover:border-[var(--gold)]"
             >
-              <Shield size={12} style={{ color: "#D5AC42" }} />
-              <span>Client Portal</span>
+              <User size={12} style={{ color: "var(--gold)" }} />
+              <span>CLIENT LOGIN</span>
             </Link>
 
             {/* Theme Toggle Button */}
@@ -243,28 +235,33 @@ export default function Navbar({ settings }: NavbarProps) {
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               style={{
-                width: 36,
-                height: 36,
+                width: 32,
+                height: 32,
                 borderRadius: "50%",
-                border: "1px solid rgba(213, 172, 66, 0.25)",
-                background: "rgba(16, 30, 54, 0.5)",
-                color: "#D5AC42",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
               }}
-              className="hover:border-[#D5AC42] hover:bg-[#D5AC42]/10"
+              className="hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
             >
-              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+              {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             </button>
 
             {/* Gold Pill CTA Button */}
             <Link
               href="/contact"
               className="btn-gold-pill group"
-              style={{ display: "none" }}
+              style={{
+                display: "none",
+                padding: "8px 20px",
+                fontSize: 12,
+                letterSpacing: "0.06em",
+              }}
             >
               <span>Book Consultation</span>
               <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-1" />
@@ -276,12 +273,12 @@ export default function Navbar({ settings }: NavbarProps) {
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
               style={{
-                width: 40,
-                height: 40,
+                width: 38,
+                height: 38,
                 borderRadius: 8,
-                border: "1px solid rgba(213, 172, 66, 0.3)",
-                background: "rgba(16, 30, 54, 0.7)",
-                color: "#EBD68C",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -289,7 +286,7 @@ export default function Navbar({ settings }: NavbarProps) {
               }}
               className="mobile-toggle"
             >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -305,9 +302,9 @@ export default function Navbar({ settings }: NavbarProps) {
             position: "fixed",
             inset: 0,
             zIndex: 9999,
-            background: "rgba(7, 19, 38, 0.98)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
+            background: "var(--bg)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
             display: "flex",
             flexDirection: "column",
             overflowY: "auto",
@@ -321,10 +318,10 @@ export default function Navbar({ settings }: NavbarProps) {
               alignItems: "center",
               justifyContent: "space-between",
               padding: "20px 24px",
-              borderBottom: "1px solid rgba(213, 172, 66, 0.2)",
+              borderBottom: "1px solid var(--border-gold)",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <div
                 style={{
                   position: "relative",
@@ -332,13 +329,13 @@ export default function Navbar({ settings }: NavbarProps) {
                   height: 34,
                   borderRadius: 6,
                   overflow: "hidden",
-                  border: "1px solid rgba(213, 172, 66, 0.28)",
+                  border: "1px solid var(--border-gold)",
                   background: "#FFFFFF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  boxShadow: "0 2px 6px rgba(0, 0, 0, 0.3)",
+                  boxShadow: "0 2px 6px rgba(0, 0, 0, 0.2)",
                 }}
               >
                 <Image
@@ -358,10 +355,10 @@ export default function Navbar({ settings }: NavbarProps) {
               <span
                 style={{
                   fontFamily: "'Cormorant Garamond', Georgia, serif",
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  color: "#F4F0E8",
+                  letterSpacing: "0.08em",
+                  color: "var(--text)",
                 }}
               >
                 PK IT CONSULTANTS
@@ -372,12 +369,12 @@ export default function Navbar({ settings }: NavbarProps) {
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
               style={{
-                width: 38,
-                height: 38,
+                width: 36,
+                height: 36,
                 borderRadius: "50%",
-                border: "1px solid rgba(213, 172, 66, 0.3)",
-                background: "rgba(16, 30, 54, 0.8)",
-                color: "#EBD68C",
+                border: "1px solid var(--border-gold)",
+                background: "var(--surface-2)",
+                color: "var(--gold)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -424,7 +421,7 @@ export default function Navbar({ settings }: NavbarProps) {
                       fontSize: 24,
                       fontWeight: 600,
                       letterSpacing: "0.08em",
-                      color: active ? "#EBD68C" : "#F4F0E8",
+                      color: active ? "var(--gold)" : "var(--text)",
                     }}
                   >
                     {link.label}
@@ -434,7 +431,7 @@ export default function Navbar({ settings }: NavbarProps) {
                       fontFamily: "'Inter', sans-serif",
                       fontSize: 11,
                       letterSpacing: "0.1em",
-                      color: "#D5AC42",
+                      color: "var(--gold)",
                     }}
                   >
                     0{idx + 1}
@@ -465,18 +462,18 @@ export default function Navbar({ settings }: NavbarProps) {
                   gap: 8,
                   fontSize: 12,
                   fontFamily: "'Inter', sans-serif",
-                  letterSpacing: "0.12em",
+                  letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  color: "#F4F0E8",
+                  color: "var(--text)",
                   textDecoration: "none",
-                  border: "1px solid rgba(213, 172, 66, 0.3)",
-                  padding: "13px 20px",
-                  borderRadius: 9999,
-                  background: "rgba(16, 30, 54, 0.6)",
+                  border: "1px solid var(--border-gold)",
+                  padding: "12px 20px",
+                  borderRadius: 6,
+                  background: "var(--surface-2)",
                 }}
               >
-                <Shield size={14} style={{ color: "#D5AC42" }} />
-                <span>Client Portal Access</span>
+                <User size={14} style={{ color: "var(--gold)" }} />
+                <span>CLIENT LOGIN</span>
               </Link>
             </div>
 
@@ -485,26 +482,26 @@ export default function Navbar({ settings }: NavbarProps) {
               style={{
                 marginTop: "auto",
                 paddingTop: 28,
-                borderTop: "1px solid rgba(213, 172, 66, 0.15)",
+                borderTop: "1px solid var(--border-gold)",
                 display: "flex",
                 flexDirection: "column",
                 gap: 12,
                 fontSize: 12,
-                color: "#9CAAC0",
+                color: "var(--muted)",
               }}
             >
               <a
                 href={`mailto:${companyInfo.email}`}
-                style={{ display: "flex", alignItems: "center", gap: 8, color: "#9CAAC0", textDecoration: "none" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--muted)", textDecoration: "none" }}
               >
-                <Mail size={13} style={{ color: "#D5AC42" }} />
+                <Mail size={13} style={{ color: "var(--gold)" }} />
                 <span>{companyInfo.email}</span>
               </a>
               <a
                 href={`tel:${companyInfo.phone.replace(/\s+/g, "")}`}
-                style={{ display: "flex", alignItems: "center", gap: 8, color: "#9CAAC0", textDecoration: "none" }}
+                style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--muted)", textDecoration: "none" }}
               >
-                <Phone size={13} style={{ color: "#D5AC42" }} />
+                <Phone size={13} style={{ color: "var(--gold)" }} />
                 <span>{companyInfo.phone}</span>
               </a>
             </div>

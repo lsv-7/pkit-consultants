@@ -192,7 +192,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
   ];
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#071326", color: "#F4F0E8" }}>
+    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "var(--bg)", color: "var(--text)" }}>
       {/* Geometric Background Lattice */}
       <div
         className="bg-islamic-pattern"
@@ -230,7 +230,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
               <h1
                 className="font-serif"
                 style={{
-                  fontSize: "clamp(28px, 3.8vw, 46px)",
+                  fontSize: "clamp(24px, 3.2vw, 36px)",
                   fontWeight: 700,
                   color: "#F4F0E8",
                   lineHeight: 1.14,
@@ -283,7 +283,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Services Catalog</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Our Core Technical Capabilities
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
@@ -401,7 +401,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 64, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Deep Dive</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Service Implementations & Workflows
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 580, marginInline: "auto" }}>
@@ -633,7 +633,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Our Value</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Why Choose PK IT Consultants?
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
@@ -688,7 +688,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
           <div style={{ marginBottom: 56, textAlign: "center" }}>
             <Reveal>
               <span className="eyebrow">Help Center</span>
-              <h2 className="font-display" style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 700, marginTop: 12 }}>
+              <h2 className="font-display" style={{ fontSize: "clamp(22px, 2.6vw, 32px)", fontWeight: 700, marginTop: 12 }}>
                 Frequently Asked Questions
               </h2>
               <p style={{ color: "var(--muted)", fontSize: 16, marginTop: 12, maxWidth: 540, marginInline: "auto" }}>
@@ -784,7 +784,7 @@ export default function ServicesClient({ services, companyInfo }: ServicesClient
                 <h2
                   className="font-display"
                   style={{
-                    fontSize: "clamp(26px, 4vw, 42px)",
+                    fontSize: "clamp(24px, 2.8vw, 34px)",
                     fontWeight: 700,
                     marginTop: 14,
                     color: "#ffffff",
